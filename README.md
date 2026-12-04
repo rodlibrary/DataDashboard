@@ -1,6 +1,6 @@
 # DataDashboard
 
-An interactive dashboard of the DCDS monthly statistics for 2026. It has three tabs:
+An interactive dashboard of the DCDS monthly statistics. It has three tabs:
 
 - **Activity**: the DCDS tab's monthly figures (digitization, accessibility, acquisitions,
   institutional repository, reference and more), with headline totals, a chart you can
@@ -13,7 +13,7 @@ An interactive dashboard of the DCDS monthly statistics for 2026. It has three t
 The figures load live from the **DCDS**, **Storage** and **Preservica** tabs of the
 `DCDS_stats_2026` Google Sheet, through each tab's "Publish to web" CSV link. If the sheet
 can't be reached, the dashboard falls back to a saved copy of the figures built into the
-page (as of 9 November 2026).
+page.
 
 ## What's here
 

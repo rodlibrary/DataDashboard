@@ -1,0 +1,21 @@
+<!-- DCDS Statistics 2026 dashboard: paste where it should appear.
+     Upload dcds-dashboard.html to your site and set src to its address.
+
+     The page opens on the Activity view. Add one of these to the end of src to change that:
+       #storage          opens on the Storage view (all tabs still shown)
+       #preservica       opens on the Preservica view
+       #preservica-only  Preservica view only, no tabs
+       #activity-only    Activity view only, no tabs
+       #storage-only     Storage view only, no tabs
+     Use several iframes with the -only versions to place the views on separate pages. -->
+<iframe id="dcds-dashboard" src="/path/to/dcds-dashboard.html"
+        title="DCDS Statistics 2026 dashboard"
+        style="width:100%;height:3000px;border:0;display:block" loading="lazy"></iframe>
+<script>
+  // Optional: sizes the frame to the dashboard so there is no inner scrollbar.
+  window.addEventListener("message", function (e) {
+    if (e.data && e.data.type === "dcds-dashboard-height") {
+      document.getElementById("dcds-dashboard").style.height = e.data.height + "px";
+    }
+  });
+</script>

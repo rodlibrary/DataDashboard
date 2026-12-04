@@ -1,0 +1,11 @@
+{
+  "name": "datadashboard",
+  "private": true,
+  "description": "DCDS statistics dashboard and the tooling that splits it into LibGuides pieces.",
+  "scripts": {
+    "libguides": "python3 tools/split_for_libguides.py dashboard/dcds-dashboard.html libguides"
+  },
+  "devDependencies": {
+    "terser": "5.44.1"
+  }
+}

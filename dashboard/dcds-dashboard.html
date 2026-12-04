@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCDS Statistics 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f4f2; --surface:#fcfcfb; --surface-2:#eef0ee; --ink:#15191c; --ink-2:#4d5358; --muted:#80868a;
+  --grid:#e2e4e0; --axis:#c3c6c0; --border:rgba(21,25,28,.11); --wash:rgba(21,25,28,.05);
+  --accent:#2d4f7c;
+  --s-dcds:#4a3aa7;
+  --loc-1:#2a78d6; --loc-2:#eb6834; --loc-3:#1baf7a; --loc-4:#eda100; --loc-5:#e87ba4; --loc-6:#008300; --loc-7:#4a3aa7; --loc-8:#e34948;
+  --crit:#d03b3b; --crit-ink:#a52525;
+  --s-pres:#2a78d6; --warn:#fab219; --warn-ink:#7a5200; --good-ink:#006300;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101213; --surface:#1a1c1d; --surface-2:#232628; --ink:#f3f4f2; --ink-2:#c3c6c0; --muted:#8c9194;
+  --grid:#2c2f30; --axis:#3d4143; --border:rgba(255,255,255,.10); --wash:rgba(255,255,255,.06);
+  --accent:#8fb1e0;
+  --s-dcds:#9085e9;
+  --loc-1:#3987e5; --loc-2:#d95926; --loc-3:#199e70; --loc-4:#c98500; --loc-5:#d55181; --loc-6:#008300; --loc-7:#9085e9; --loc-8:#e66767;
+  --crit-ink:#ee7a7a;
+  --s-pres:#3987e5; --warn-ink:#fab219; --good-ink:#0ca30c;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45;padding:24px 16px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.sub{color:var(--ink-2);margin:4px 0 0}
+.code{font-family:var(--mono);font-size:12px;color:var(--muted)}
+h2{font-size:15px;font-weight:600;margin:0}
+.eyebrow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+/* View tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--grid)}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:9px 14px 10px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+/* Filter bar */
+.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field > label, .field > .lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:8px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--ink-2);padding:5px 11px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button:hover{background:var(--wash);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px var(--border)}
+select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 28px 6px 10px;appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat;max-width:100%}
+.range{display:flex;align-items:center;gap:6px;color:var(--muted)}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);cursor:pointer;user-select:none}
+.check input{accent-color:var(--accent);width:15px;height:15px;margin:0}
+.btn{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:7px;cursor:pointer}
+.btn:hover{background:var(--wash)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);padding:4px 11px 4px 9px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip .sw{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.chip[aria-pressed="false"]{color:var(--muted);background:transparent}
+.chip[aria-pressed="false"] .sw{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--axis)}
+
+/* KPI tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:inherit}
+button.tile{cursor:pointer}
+button.tile:hover{border-color:var(--axis)}
+.tile[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent);border-color:transparent}
+.tile .t-name{font-size:13px;font-weight:500;color:var(--ink-2);display:flex;align-items:center;gap:7px}
+.tile .t-val{font-size:28px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.tile .t-val small{font-size:15px;font-weight:500;color:var(--ink-2);margin-left:3px}
+.tile .t-meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.tile svg{display:block;width:100%;height:34px}
+.tile.total{background:var(--surface-2)}
+
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;white-space:nowrap}
+.pill.crit{background:color-mix(in srgb,var(--crit) 16%,transparent);color:var(--crit-ink)}
+.pill svg{width:11px;height:11px}
+.pill.good{background:color-mix(in srgb,var(--good-ink) 14%,transparent);color:var(--good-ink)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 24%,transparent);color:var(--warn-ink)}
+.pill.neutral{background:var(--surface-2);color:var(--ink-2)}
+.pgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr}}
+.hbars{display:flex;flex-direction:column;gap:9px}
+.hbar{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.hb-label{color:var(--ink-2);overflow-wrap:anywhere}
+.hb-track{height:14px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.hb-fill{height:100%;border-radius:0 4px 4px 0}
+.hb-val{display:flex;gap:8px;align-items:baseline;justify-content:flex-end;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:92px}
+.hb-val b{font-weight:600;color:var(--ink)}
+.hb-val span{color:var(--muted);font-size:12px;min-width:34px;text-align:right}
+.integrity{display:flex;flex-direction:column;gap:14px}
+.int-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.int-val{font-size:24px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.int-pills{display:flex;flex-wrap:wrap;gap:6px}
+.int-pills .pill{font-size:12px;padding:3px 9px}
+.meter{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--surface-2);gap:2px}
+.meter > div{height:100%}
+#pTiles{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;align-items:flex-start}
+.opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:12px;border-top:1px solid var(--grid)}
+.main-title{display:flex;flex-direction:column;gap:3px}
+.main-title .big{font-size:20px;font-weight:600}
+.stats-row{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--ink-2)}
+.stats-row b{color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:var(--sans);fill:var(--muted);font-size:11px}
+.chart .vlabel{fill:var(--ink-2);font-size:10.5px;font-weight:500}
+.chart .hit{fill:transparent;cursor:default}
+.chart .hit:hover,.chart .hit:focus{fill:var(--wash);outline:none}
+.nodata{fill:var(--muted);font-size:10px}
+.empty{border:1px dashed var(--axis);border-radius:10px;padding:36px 20px;text-align:center;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;gap:6px}
+.empty b{color:var(--ink);font-size:15px;font-weight:600}
+.empty span{max-width:52ch}
+
+.tip{position:fixed;pointer-events:none;z-index:30;background:var(--surface);border:1px solid var(--border);box-shadow:0 6px 20px rgba(0,0,0,.16);border-radius:8px;padding:8px 10px;font-size:12px;min-width:130px;opacity:0;transition:opacity .08s}
+.tip.on{opacity:1}
+.tip .tt{font-weight:600;color:var(--ink-2);margin-bottom:4px}
+.tip .row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip .row .k{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.tip .row .k i{width:12px;height:2px;border-radius:2px;display:inline-block}
+.tip .row b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Multiples */
+.multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mini{border:1px solid var(--border);border-radius:9px;padding:11px 12px 8px;display:flex;flex-direction:column;gap:4px;background:var(--surface);cursor:pointer;min-width:0}
+.mini:hover{border-color:var(--axis)}
+.mini[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent);border-color:transparent}
+.mini .m-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mini .m-name{font-weight:500;font-size:13px}
+.mini .m-val{font-weight:600;font-size:15px;white-space:nowrap}
+.mini .m-sub{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:18px}
+.empty-list{display:flex;flex-wrap:wrap;gap:6px}
+.empty-list span{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);background:var(--surface-2);padding:2px 8px;border-radius:5px}
+
+/* Table */
+.tablewrap{overflow-x:auto;border:1px solid var(--grid);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--grid)}
+th{font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:var(--surface-2)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1}
+th:first-child{background:var(--surface-2)}
+td.cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);background:var(--surface-2)!important;text-align:left}
+td .code{margin-left:6px}
+td.tot{font-weight:600;border-left:1px solid var(--grid)}
+td.na{color:var(--muted)}
+tr.sel td{background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+tr.totalrow td{font-weight:600;background:var(--surface-2)}
+#tbl tbody tr:not(.catrow){cursor:pointer}
+#tbl tbody tr:not(.catrow):hover td{background:var(--wash)}
+.keydot{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:7px;vertical-align:0}
+footer{color:var(--muted);font-size:12px}
+[hidden]{display:none!important}
+@media (max-width:640px){ h1{font-size:22px} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Monthly statistics · calendar year 2026</div>
+      <h1>DCDS Statistics 2026</h1>
+      <p class="sub" id="subline"></p>
+    </div>
+    <div class="code" id="dataStatus" aria-live="polite">Saved copy · data as of 9 Nov 2026</div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard views">
+    <button role="tab" id="tab-activity" aria-controls="view-activity" data-view="activity">Activity</button>
+    <button role="tab" id="tab-storage" aria-controls="view-storage" data-view="storage">Storage</button>
+    <button role="tab" id="tab-preservica" aria-controls="view-preservica" data-view="preservica">Preservica</button>
+  </nav>
+
+  <section class="filters" aria-label="Filters">
+    <div class="field" id="catField">
+      <label for="catSel">Category</label>
+      <select id="catSel"></select>
+    </div>
+    <div class="field">
+      <span class="lbl">Months</span>
+      <div class="range">
+        <select id="fromSel" aria-label="From month"></select><span>to</span><select id="toSel" aria-label="To month"></select>
+      </div>
+    </div>
+    <div class="field">
+      <span class="lbl" id="presetLbl">Quick range</span>
+      <div class="seg" id="presetSeg" role="group" aria-labelledby="presetLbl">
+        <button data-p="ytd">Year to date</button><button data-p="q1">Q1</button><button data-p="q2">Q2</button><button data-p="q3">Q3</button><button data-p="q4">Q4</button><button data-p="l3">Last 3 mo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ACTIVITY VIEW ===================== -->
+  <div id="view-activity" role="tabpanel" aria-labelledby="tab-activity" style="display:flex;flex-direction:column;gap:20px">
+    <section class="tiles" id="tiles" aria-label="Headline figures"></section>
+
+    <section class="card" aria-label="Metric detail">
+      <div class="card-head">
+        <div class="main-title">
+          <div class="eyebrow" id="mainEyebrow"></div>
+          <div class="big" id="mainTitle"></div>
+          <div class="stats-row" id="mainStats"></div>
+        </div>
+        <div class="field">
+          <label for="metricSel">Metric</label>
+          <select id="metricSel"></select>
+        </div>
+      </div>
+      <div class="chart" id="mainChart"></div>
+      <div class="opts" aria-label="Display options">
+        <div class="seg" id="typeSeg" role="group" aria-label="Chart type">
+          <button data-v="bar">Bars</button><button data-v="line">Line</button>
+        </div>
+        <div class="seg" id="valSeg" role="group" aria-label="Values">
+          <button data-v="month">Monthly</button><button data-v="cum">Cumulative</button>
+        </div>
+        <label class="check"><input type="checkbox" id="optLabels"> Value labels</label>
+        <label class="check"><input type="checkbox" id="optAvg"> Average line</label>
+      </div>
+    </section>
+
+    <section class="card" aria-label="All metrics">
+      <div class="card-head">
+        <div class="main-title">
+          <h2 id="multiTitle">All metrics</h2>
+          <div class="stats-row"><span>Each panel has its own scale. Select one to chart it above.</span></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center">
+          <div class="seg" id="sortSeg" role="group" aria-label="Sort panels">
+            <button data-v="sheet">Sheet order</button><button data-v="total">Largest total</button>
+          </div>
+          <label class="check"><input type="checkbox" id="optZero"> Include all-zero metrics</label>
+        </div>
+      </div>
+      <div class="multi" id="multi"></div>
+      <div id="emptyWrap" style="display:flex;flex-direction:column;gap:8px">
+        <div class="eyebrow">Rows with no figures entered yet</div>
+        <div class="empty-list" id="emptyList"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Data table">
+      <div class="card-head">
+        <div class="main-title">
+          <h2>Data table</h2>
+          <div class="stats-row"><span>Totals cover the selected months. Click a row to chart it.</span></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span id="copyMsg" class="code" aria-live="polite"></span>
+          <button class="btn" id="copyBtn">Copy as CSV</button>
+        </div>
+      </div>
+      <div class="tablewrap"><table id="tbl"></table></div>
+    </section>
+  </div>
+
+  <!-- ===================== STORAGE VIEW ===================== -->
+  <div id="view-storage" role="tabpanel" aria-labelledby="tab-storage" style="display:flex;flex-direction:column;gap:20px">
+    <section class="tiles" id="sTiles" aria-label="Storage headline figures"></section>
+
+    <section class="card" aria-label="Storage over time">
+      <div class="card-head">
+        <div class="main-title">
+          <div class="eyebrow">Storage · terabytes at month end</div>
+          <div class="big">Stored data by location</div>
+          <div class="stats-row" id="sStats"></div>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="locLbl">Locations shown · select to hide or show</span>
+        <div class="chips" id="locChips" role="group" aria-labelledby="locLbl"></div>
+      </div>
+      <div class="chart" id="sChart"></div>
+      <div class="opts" aria-label="Storage display options">
+        <div class="seg" id="sTypeSeg" role="group" aria-label="Chart type">
+          <button data-v="stack">Stacked total</button><button data-v="line">Line per location</button>
+        </div>
+        <label class="check"><input type="checkbox" id="sOptLabels"> Value labels</label>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Storage table">
+      <div class="card-head">
+        <div class="main-title">
+          <h2>Storage table</h2>
+          <div class="stats-row"><span>TB stored at the end of each month. Change compares the latest month with the first reported month in the range.</span></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span id="sCopyMsg" class="code" aria-live="polite"></span>
+          <button class="btn" id="sCopyBtn">Copy as CSV</button>
+        </div>
+      </div>
+      <div class="tablewrap"><table id="sTbl"></table></div>
+    </section>
+  </div>
+
+  <!-- ===================== PRESERVICA VIEW ===================== -->
+  <div id="view-preservica" role="tabpanel" aria-labelledby="tab-preservica" style="display:flex;flex-direction:column;gap:20px">
+    <section class="tiles" id="pTiles" aria-label="Preservica headline figures"></section>
+
+    <div class="pgrid">
+      <section class="card" aria-label="Preservica composition">
+        <div class="card-head">
+          <div class="main-title">
+            <div class="eyebrow">What Preservica holds</div>
+            <div class="big" id="pGroupTitle"></div>
+            <div class="stats-row" id="pGroupStats"></div>
+          </div>
+          <div class="field">
+            <label for="pGroupSel">Breakdown</label>
+            <select id="pGroupSel"></select>
+          </div>
+        </div>
+        <div class="hbars" id="pBars"></div>
+        <div class="opts" aria-label="Breakdown options">
+          <div class="seg" id="pSortSeg" role="group" aria-label="Sort breakdown">
+            <button data-v="size">Largest first</button><button data-v="sheet">Sheet order</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Integrity checks">
+        <div class="main-title">
+          <div class="eyebrow">Fixity</div>
+          <div class="big">Integrity checks</div>
+          <div class="stats-row" id="pIntStats"></div>
+        </div>
+        <div id="pIntegrity" class="integrity"></div>
+      </section>
+    </div>
+
+    <section class="card" aria-label="Preservica metric over time">
+      <div class="card-head">
+        <div class="main-title">
+          <div class="eyebrow" id="pEyebrow"></div>
+          <div class="big" id="pTitle"></div>
+          <div class="stats-row" id="pStats"></div>
+        </div>
+        <div class="field">
+          <label for="pMetricSel">Metric</label>
+          <select id="pMetricSel"></select>
+        </div>
+      </div>
+      <div class="chart" id="pChart"></div>
+      <div class="opts" aria-label="Preservica chart options">
+        <div class="seg" id="pTypeSeg" role="group" aria-label="Chart type">
+          <button data-v="bar">Bars</button><button data-v="line">Line</button>
+        </div>
+        <div class="seg" id="pValSeg" role="group" aria-label="Values">
+          <button data-v="month">Monthly</button><button data-v="cum">Running total</button>
+        </div>
+        <label class="check"><input type="checkbox" id="pOptLabels"> Value labels</label>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Preservica table">
+      <div class="card-head">
+        <div class="main-title">
+          <h2>Preservica table</h2>
+          <div class="stats-row"><span>Levels are month-end figures; the last column shows the latest one. Rows marked “monthly” are amounts for each month; the last column adds them up. Click a row to chart it.</span></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span id="pCopyMsg" class="code" aria-live="polite"></span>
+          <button class="btn" id="pCopyBtn">Copy as CSV</button>
+        </div>
+      </div>
+      <div class="tablewrap"><table id="pTbl"></table></div>
+    </section>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+// Published CSV links for the DCDS and Storage tabs (File → Share → Publish to web → CSV).
+const LIVE_SOURCES = { DCDS: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSQLWA1fx4FbVkBTQSIfZRTe0v4cKAHHcVqNBGpfHYC7XZ4dLqYj8owHXgZaFIJRPRSBOuODMBgGtmw/pub?gid=1186727253&single=true&output=csv", Storage: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSQLWA1fx4FbVkBTQSIfZRTe0v4cKAHHcVqNBGpfHYC7XZ4dLqYj8owHXgZaFIJRPRSBOuODMBgGtmw/pub?gid=1375959546&single=true&output=csv", Preservica: "" };
+// Saved copy, shown until the live figures load (or if they can't be reached).
+let DATA = {"DCDS":{"last":9,"rows":[{"c":"Accessibility","m":"#AVMinutesCaptioned","v":[0,0,0,0,0,117,115,136,0,0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Accessibility","m":"#ImagesAlt","v":[6,26,273,202,0,5,0,0,628,691,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Accessibility","m":"#PDFs","v":[84,294,305,110,258,227,134,208,95,469,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Acquisitions","m":"#Accessions","v":[12,23,6,41,25,28,11,9,9,2,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Acquisitions","m":"#LinearFeet","v":[14.33,33.9,18.62,2.92,10.63,1.25,8.13,9.3,2.09,null,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Acquisitions","m":"#TB","v":[0.0028,0.0041,2.1316,0.002,0.0017,0.0097,0.0017,0.0018,0,0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Acquisitions","m":"#LinearFeetProcessed","v":[3.88,48.1,39.18,15.84,27.32,87.2,99.29,55.91,47.75,null,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Digitization","m":"#Pages","v":[1582,5710,4102,5988,4122,4592,3410,2376,4899,5784,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Digitization","m":"#AudioMinutes","v":[0,0,0,0,0,0,0,0,0,0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Digitization","m":"#MovingImageMinutes","v":[0,0,0,0,0,0,0,0,0,0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Instruction","m":"#Classes","v":[null,null,null,null,null,null,null,null,null,null,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Instruction","m":"#PhysicalExhibits","v":[null,null,null,null,null,null,null,null,null,null,1,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Instruction","m":"#DigitalExhibits","v":[null,null,null,null,null,null,null,null,null,null,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"InstitutionalRepository","m":"#Downloads","v":[225552,252643,296950,215166,362607,233837,288663,392363,316200,253847,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"InstitutionalRepository","m":"#Uploads","v":[92,296,327,186,414,268,156,170,158,83,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Reference","m":"#WebPageVisits","v":[138769,153325,152498,107213,173896,105334,56003,136199,59000,78000,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Reference","m":"#ReadingRoomVisits","v":[24,48,74,75,40,42,65,90,74,48,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]}]},"Storage":{"last":9,"rows":[{"c":"Tier 1","m":"#TBPreservicaHot","v":[null,null,null,null,0.01,0.01,0.01,0.01,0.0075,0.0075,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Tier 1","m":"#TBPreservicaCold","v":[null,null,null,null,0.0,0.0,0.0,0.0,0.0027,0.0027,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Tier2","m":"#TBAWS","v":[null,null,null,null,null,null,null,null,null,null,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Cloud","m":"#TBGoogleDrive","v":[null,null,null,null,null,null,null,null,null,null,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Network","m":"#TBNetwork","v":[null,null,null,null,null,null,null,null,null,null,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AcquisitionQueue","m":"#TBEstimated","v":[null,null,null,null,null,null,null,null,null,null,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]}]},"Preservica":{"last":9,"rows":[{"c":"Content","m":"#Collections","v":[null,null,null,null,4.0,4.0,4.0,4.0,4.0,4.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Content","m":"#Folders","v":[null,null,null,null,43.0,43.0,43.0,43.0,43.0,43.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Content","m":"#Assets","v":[null,null,null,null,390.0,390.0,390.0,390.0,390.0,390.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Content","m":"#Files","v":[null,null,null,null,884.0,884.0,884.0,884.0,884.0,884.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsByKind","m":"#Images","v":[null,null,null,null,125.0,125.0,125.0,125.0,125.0,125.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsByKind","m":"#SoundRecordings","v":[null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsByKind","m":"#MovingImages","v":[null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsByKind","m":"#Text","v":[null,null,null,null,265.0,265.0,265.0,265.0,265.0,265.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsByKind","m":"#Other","v":[null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Additions","m":"#CollectionsAdded","v":[null,null,null,null,3.0,0.0,0.0,0.0,1.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Additions","m":"#AssetsAdded","v":[null,null,null,null,null,0.0,0.0,0.0,49.0,115.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsAddedByKind","m":"#ImagesAdded","v":[null,null,null,null,null,0.0,0.0,0.0,49.0,76.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsAddedByKind","m":"#SoundRecordingsAdded","v":[null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsAddedByKind","m":"#MovingImagesAdded","v":[null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsAddedByKind","m":"#TextAdded","v":[null,null,null,null,null,0.0,0.0,0.0,0.0,39.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsAddedByKind","m":"#OtherAdded","v":[null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBStored","v":[null,null,null,null,0.0102,0.0102,0.0102,0.0102,0.0102,0.0102,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBHot","v":[null,null,null,null,0.0075,0.0075,0.0075,0.0075,0.0075,0.0075,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBCold","v":[null,null,null,null,0.0027,0.0027,0.0027,0.0027,0.0027,0.0027,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBContent","v":[null,null,null,null,0.0102,0.0102,0.0102,0.0102,0.0102,0.0102,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBAdded","v":[null,null,null,null,0.0,0.0,0.0,0.0,0.0001,0.0028,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBPreservation","v":[null,null,null,null,0.0027,0.0027,0.0027,0.0027,0.0027,0.0027,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBAccess","v":[null,null,null,null,0.0075,0.0075,0.0075,0.0075,0.0075,0.0075,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBCurrentGenerations","v":[null,null,null,null,0.0102,0.0102,0.0102,0.0102,0.0102,0.0102,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBOlderGenerations","v":[null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBOriginalFiles","v":[null,null,null,null,0.0017,0.0017,0.0017,0.0017,0.0017,0.0017,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBMigratedFiles","v":[null,null,null,null,0.0086,0.0086,0.0086,0.0086,0.0086,0.0086,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#TBDuplicates","v":[null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Storage","m":"#DuplicateFiles","v":[null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Tiers","m":"#FilesHotOnly","v":[null,null,null,null,409.0,409.0,409.0,409.0,409.0,409.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Tiers","m":"#FilesColdOnly","v":[null,null,null,null,475.0,475.0,475.0,475.0,475.0,475.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Tiers","m":"#FilesHotAndCold","v":[null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Tiers","m":"#FilesNoStorageLocation","v":[null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"StorageLocations","m":"#TB Primary Adapter (Hot)","v":[null,null,null,null,0.0075,0.0075,0.0075,0.0075,0.0075,0.0075,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"StorageLocations","m":"#TB S3 Deep Glacier Adapter (Cold)","v":[null,null,null,null,0.0027,0.0027,0.0027,0.0027,0.0027,0.0027,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"TBByCollection","m":"#TBIR","v":[null,null,null,null,0.0025,0.0025,0.0025,0.0025,0.0075,0.0025,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"TBByCollection","m":"#TBSCUA","v":[null,null,null,null,0.0077,0.0077,0.0077,0.0077,0.0027,0.0077,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"SecurityTags","m":"#Assets open","v":[null,null,null,null,390.0,390.0,390.0,390.0,390.0,390.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsByFileType","m":"#Assets .jpg","v":[null,null,null,null,89.0,89.0,89.0,89.0,89.0,89.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsByFileType","m":"#Assets .pdf","v":[null,null,null,null,265.0,265.0,265.0,265.0,265.0,265.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"AssetsByFileType","m":"#Assets .png","v":[null,null,null,null,36.0,36.0,36.0,36.0,36.0,36.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"FilesByFileType","m":"#Files .jpg","v":[null,null,null,null,208.0,208.0,208.0,208.0,208.0,208.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"FilesByFileType","m":"#Files .pdf","v":[null,null,null,null,521.0,521.0,521.0,521.0,521.0,521.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"FilesByFileType","m":"#Files .png","v":[null,null,null,null,36.0,36.0,36.0,36.0,36.0,36.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"FilesByFileType","m":"#Files .tiff","v":[null,null,null,null,119.0,119.0,119.0,119.0,119.0,119.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"TBByFileType","m":"#TB .jpg","v":[null,null,null,null,0.0003,0.0003,0.0003,0.0003,208.0,0.0003,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"TBByFileType","m":"#TB .pdf","v":[null,null,null,null,0.0077,0.0077,0.0077,0.0077,521.0,0.0077,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"TBByFileType","m":"#TB .png","v":[null,null,null,null,0.0,0.0,0.0,0.0,36.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"TBByFileType","m":"#TB .tiff","v":[null,null,null,null,0.0022,0.0022,0.0022,0.0022,119.0,0.0022,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"FormatGroups","m":"#StillImages","v":[null,null,null,null,38.0,38.0,38.0,38.0,363.0,363,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"FormatGroups","m":"#Text","v":[null,null,null,null,265.0,265.0,265.0,265.0,265.0,265,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"FormatGroups","m":"#Audio","v":[null,null,null,null,2.0,2.0,2.0,2.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"FormatGroups","m":"#MovingImages","v":[null,null,null,null,85.0,85.0,85.0,85.0,0.0,2.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Integrity","m":"#FilesCheckedThisMonth","v":[null,null,null,null,192.0,192.0,192.0,192.0,192.0,192.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Integrity","m":"#FilesFailedLastCheck","v":[null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Integrity","m":"#FilesNeverChecked","v":[null,null,null,null,692.0,692.0,692.0,692.0,692.0,692.0,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]},{"c":"Use","m":"#Downloads","v":[null,null,null,null,null,null,null,null,null,null,null,null],"f":[null,null,null,null,null,null,null,null,null,null,null,null]}]}};
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS_L=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const LABELS={
+ "#Accessions":"Accessions","#LinearFeet":"Linear feet acquired","#Megabytes":"Megabytes acquired","#LinearFeetProcessed":"Linear feet processed",
+ "#Pages":"Pages digitized","#AudioMinutes":"Audio minutes","#MovingImageMinutes":"Moving-image minutes",
+ "#AVMinutesCaptioned":"AV minutes captioned","#ImagesAlt":"Images with alt text","#PDFs":"PDFs",
+ "#PhyiscalExhibits":"Physical exhibits","#PhysicalExhibits":"Physical exhibits","#DigitalExhibits":"Digital exhibits",
+ "#Downloads":"Downloads","#Uploads":"Uploads","#WebPageVisits":"Web page visits","#ReadingRoomVisits":"Reading room visits"
+};
+const FEATURED=["Digitization|#Pages","InstitutionalRepository|#Downloads","Reference|#WebPageVisits","Acquisitions|#Accessions"];
+const ROW_LABELS={"Acquisitions|#TB":"Terabytes acquired","Preservica|#Downloads":"Preservica downloads","Preservica|#TB":"Preservica terabytes"};
+const LOC_NAMES={"#TBPreservicaHot":"Preservica (hot)","#TBPreservicaCold":"Preservica (cold)","#TBAWS":"AWS","#TBGoogleDrive":"Google Drive","#TBNetwork":"Network"};
+const $=s=>document.querySelector(s);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const label=m=>LABELS[m]||m.replace(/^#/,"").replace(/([a-z])([A-Z])/g,"$1 $2");
+const camel=s=>s.replace(/([a-z])([A-Z])/g,"$1 $2").replace(/([A-Za-z])(\d)/g,"$1 $2");
+const catName=c=>{const s=camel(c||"");return s.charAt(0)+s.slice(1).replace(/ ([A-Z])([a-z])/g,(m,a,b)=>" "+a.toLowerCase()+b)};
+const labelOf=r=>ROW_LABELS[r.k]||label(r.m);
+function locName(r){
+  if(LOC_NAMES[r.m])return LOC_NAMES[r.m];
+  const rest=r.m.replace(/^#?TB/i,"");
+  if(!rest||/^estimated$/i.test(rest))return catName(r.c)+(rest?" (estimated)":"");
+  return camel(rest);
+}
+let ROWS,LAST,SROWS,SLAST,LOCS,PROWS=[],PLAST=-1;
+function setData(d){DATA=d;ROWS=d.DCDS.rows;LAST=d.DCDS.last;SROWS=d.Storage.rows;SLAST=d.Storage.last;
+  PROWS=d.Preservica?d.Preservica.rows:[];PLAST=d.Preservica?d.Preservica.last:-1;PROWS.forEach(r=>{r.k=r.c+"|"+r.m});
+  ROWS.forEach(r=>{r.k=r.c+"|"+r.m});SROWS.forEach(r=>{r.k=r.c+"|"+r.m});
+  LOCS=SROWS.map((r,i)=>({key:r.k,name:locName(r),tier:catName(r.c),color:"--loc-"+Math.min(i+1,8),row:r}));}
+setData(DATA);
+
+// ---------- live loading from published CSVs ----------
+function parseCSV(text){
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===','){row.push(f);f=""}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=""}
+    else f+=c}
+  if(f!==""||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+function parseCell(s){
+  s=(s==null?"":String(s)).trim();
+  if(s==="")return {v:null,f:null};
+  const n=s.replace(/[,\s]/g,"").replace(/%$/,"");
+  if(/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(n))return {v:parseFloat(n),f:null};
+  return {v:null,f:s};
+}
+function sheetFromCSV(text,trimAfterLast){
+  const grid=parseCSV(text);
+  const hi=grid.findIndex(r=>r.some(c=>c.trim().toLowerCase()==="january"));
+  if(hi<0)throw new Error("No month header row found");
+  const c0=grid[hi].findIndex(c=>c.trim().toLowerCase()==="january");
+  const rows=[];let cat=null;
+  for(let i=hi+1;i<grid.length;i++){const r=grid[i];
+    const metric=(r[c0-1]||"").trim(), c=(r[c0-2]||"").trim();
+    if(c&&c!=="Category")cat=c;
+    if(!metric||metric==="Metric")continue;
+    const v=[],f=[];for(let k=0;k<12;k++){const p=parseCell(r[c0+k]);v.push(p.v);f.push(p.f)}
+    rows.push({c:cat||"",m:metric,v,f});
+  }
+  // A month counts as reported once at least a quarter of the metrics that have figures (min. 2) show a value for it.
+  // Later months keep any non-zero figures entered early, but their formula zeros are treated as "not yet reported".
+  const filled=(r,k)=>(r.v[k]!=null&&r.v[k]!==0)||!!r.f[k];
+  let last=-1;rows.forEach(r=>{for(let k=0;k<12;k++)if(filled(r,k))last=Math.max(last,k)});
+  if(trimAfterLast){
+    const active=rows.filter(r=>r.v.some((v,k)=>filled(r,k))).length;
+    const need=Math.max(2,Math.ceil(active*0.25));
+    let rep=-1;for(let k=0;k<12;k++){if(rows.filter(r=>filled(r,k)).length>=need)rep=k}
+    if(rep<0)rep=last;
+    rows.forEach(r=>{for(let k=rep+1;k<12;k++){if(!filled(r,k)){r.v[k]=null;r.f[k]=null}}});
+    last=rep;
+  }
+  if(!rows.length)throw new Error("No metric rows found");
+  return {last,rows};
+}
+async function loadLive(){
+  const st=$("#dataStatus");
+  if(!/^https:\/\//.test(LIVE_SOURCES.DCDS)||!/^https:\/\//.test(LIVE_SOURCES.Storage))return;
+  st.textContent="Loading latest figures…";
+  try{
+    const get=async u=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return r.text()};
+    const wantP=/^https:\/\//.test(LIVE_SOURCES.Preservica);
+    const [a,b,c]=await Promise.all([get(LIVE_SOURCES.DCDS),get(LIVE_SOURCES.Storage),wantP?get(LIVE_SOURCES.Preservica).catch(()=>null):Promise.resolve(null)]);
+    const d={DCDS:sheetFromCSV(a,true),Storage:sheetFromCSV(b,false),Preservica:DATA.Preservica};
+    let pNote=" · Preservica figures from saved copy";
+    if(c){try{const p=sheetFromCSV(c,false);if(!p.rows.some(r=>r.m==="#Assets")||!p.rows.some(r=>/Integrity/i.test(r.c)))throw new Error("wrong tab");d.Preservica=p;pNote=""}catch(e){console.warn("DCDS dashboard: Preservica link didn’t load",e)}}
+    if(!d.DCDS.rows.some(r=>r.m==="#Pages"))throw new Error("The DCDS link doesn’t point at the DCDS tab");
+    if(!d.Storage.rows.length||!d.Storage.rows.every(r=>/TB/i.test(r.m)))throw new Error("The Storage link doesn’t point at the Storage tab");
+    setData(d);render();
+    const now=new Date();
+    st.textContent="Live from the master sheet · loaded "+now.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+pNote;
+  }catch(e){
+    st.textContent="Couldn’t reach the live sheet · showing saved copy from 9 Nov 2026";
+    console.warn("DCDS dashboard: live data not loaded",e);
+  }
+}
+
+// State
+const S={view:"activity",cat:"All",from:0,to:Math.max(LAST,0),metric:"#Pages",type:"bar",val:"month",labels:false,avg:true,zero:false,sort:"sheet",sType:"stack",sLabels:false,locOff:[],rangeCustom:false,pMetric:"Content|#Assets",pType:"bar",pVal:"month",pLabels:false,pSort:"size",pGroup:"AssetsByKind"};
+try{const saved=JSON.parse(localStorage.getItem("dcds-dash-2026e")||"null");if(saved)Object.assign(S,saved)}catch(e){}
+let tabsLocked=false;
+(function(){const h=(location.hash||"").replace("#","");
+  if(/^(activity|storage|preservica)(-only)?$/.test(h)){S.view=h.split("-")[0];if(h.endsWith("-only"))tabsLocked=true}})();
+function save(){try{localStorage.setItem("dcds-dash-2026e",JSON.stringify(S))}catch(e){}}
+
+function fmt(v,dec){
+  if(v==null||isNaN(v))return "—";
+  const a=Math.abs(v);return v.toLocaleString("en-US",{maximumFractionDigits:dec?(a>0&&a<0.1?4:2):0,minimumFractionDigits:0});
+}
+function compact(v,dec){
+  if(v==null)return "";
+  const a=Math.abs(v);
+  if(a>=1e6)return (v/1e6).toFixed(a>=1e7?0:1).replace(/\.0$/,"")+"M";
+  if(a>=1e4)return Math.round(v/1e3)+"K";
+  if(a>=1e3)return (v/1e3).toFixed(1).replace(/\.0$/,"")+"K";
+  return dec?(+v.toFixed(a>0&&a<0.1?3:a<10?2:1)).toString():Math.round(v).toString();
+}
+const isDec=vals=>vals.some(v=>v!=null&&Math.abs(v-Math.round(v))>1e-9);
+function findRow(k){return ROWS.find(r=>r.k===k)||ROWS.find(r=>r.m===String(k).split("|").pop())}
+function hasData(r){return r.v.some(v=>v!=null)||r.f.some(f=>f)}
+function allZero(r){return hasData(r)&&r.v.every(v=>v==null||v===0)&&!r.f.some(f=>f)}
+function slice(arr){return arr.slice(S.from,S.to+1)}
+function rangeStats(r){
+  const vs=slice(r.v), fs=slice(r.f);
+  const nums=vs.filter(v=>v!=null);
+  const total=nums.reduce((a,b)=>a+b,0);
+  const flags=fs.map((f,i)=>f?{m:S.from+i,f}:null).filter(Boolean);
+  let peak=null; vs.forEach((v,i)=>{if(v!=null&&(peak==null||v>peak.v))peak={v,m:S.from+i}});
+  return {total,n:nums.length,avg:nums.length?total/nums.length:null,flags,peak,dec:isDec(r.v)};
+}
+const rngText=()=>S.from===S.to?MONTHS_L[S.from]:`${MONTHS[S.from]}–${MONTHS[S.to]}`;
+
+// ---------- tooltip ----------
+const tip=$("#tip");
+function showTip(e,title,rows){
+  tip.replaceChildren();
+  const t=document.createElement("div");t.className="tt";t.textContent=title;tip.appendChild(t);
+  rows.forEach(r=>{const d=document.createElement("div");d.className="row";
+    const k=document.createElement("span");k.className="k";
+    if(r.color){const i=document.createElement("i");i.style.background=r.color;k.appendChild(i)}
+    k.appendChild(document.createTextNode(r.k));
+    const b=document.createElement("b");b.textContent=r.v;
+    d.append(k,b);tip.appendChild(d)});
+  tip.classList.add("on");
+  let x,y;
+  if(e.clientX!=null&&e.type!=="focus"){x=e.clientX;y=e.clientY}else{const bb=e.target.getBoundingClientRect();x=bb.left+bb.width/2;y=bb.top+20}
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  let lx=x+14; if(lx+w>innerWidth-8)lx=x-w-14; if(lx<8)lx=8;
+  let ly=y-h-10; if(ly<8)ly=y+16;
+  tip.style.left=lx+"px";tip.style.top=ly+"px";
+}
+function hideTip(){tip.classList.remove("on")}
+
+// ---------- chart ----------
+const NS="http://www.w3.org/2000/svg";
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function niceTicks(max,count){
+  if(max<=0)return {max:1,ticks:[0,1]};
+  const raw=max/count, mag=Math.pow(10,Math.floor(Math.log10(raw))), n=raw/mag;
+  const step=(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*mag;
+  const top=Math.ceil(max/step)*step; const t=[];for(let v=0;v<=top+step/2;v+=step)t.push(+v.toFixed(10));
+  return {max:top,ticks:t};
+}
+function barPath(x,y,w,h,r){
+  if(h<=0)return "";
+  r=Math.min(r,w/2,h);
+  return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`;
+}
+function lastNonZero(series,i){let l=-1;series.forEach((s,si)=>{if(s.values[i])l=si});return l}
+/* o: {labels, series:[{name,color,values,flags}], type:'bar'|'line', mode:'single'|'stack', height, showLabels, avg, dec, mini, single, tipTitle, unit} */
+function drawChart(host,o){
+  host.replaceChildren();
+  const W=Math.max(host.clientWidth,200), H=o.height;
+  const m=o.mini?{t:4,r:2,b:16,l:2}:{t:18,r:12,b:26,l:52};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img","aria-label":o.aria||"chart"},host);
+  const n=o.labels.length, stack=o.mode==="stack";
+  let maxV=0;
+  for(let i=0;i<n;i++){
+    if(stack&&o.type==="bar"){let s=0;o.series.forEach(se=>{s+=se.values[i]||0});maxV=Math.max(maxV,s)}
+    else o.series.forEach(se=>{if(se.values[i]!=null)maxV=Math.max(maxV,se.values[i])});
+  }
+  const {max,ticks}=niceTicks(maxV*(o.showLabels&&!o.mini?1.08:1),o.mini?2:4);
+  const y=v=>m.t+ih-(v/max)*ih;
+  const band=iw/n, cx=i=>m.l+band*i+band/2;
+  const unit=o.unit?" "+o.unit:"";
+  if(!o.mini){
+    ticks.forEach(t=>{el("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:t===0?css("--axis"):css("--grid"),"stroke-width":1},svg);
+      const tx=el("text",{x:m.l-8,y:y(t)+3.5,"text-anchor":"end"},svg);tx.textContent=compact(t,o.dec)+(t===ticks[ticks.length-1]?unit:"")});
+    o.labels.forEach((l,i)=>{const tx=el("text",{x:cx(i),y:H-8,"text-anchor":"middle"},svg);tx.textContent=l});
+  } else {
+    el("line",{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:css("--axis"),"stroke-width":1},svg);
+    o.labels.forEach((l,i)=>{const tx=el("text",{x:cx(i),y:H-3,"text-anchor":"middle",style:"font-size:9px"},svg);tx.textContent=l[0]});
+  }
+  const gHit=el("g",{},svg), hits=[];
+  for(let i=0;i<n;i++)hits.push(el("rect",{x:m.l+band*i,y:m.t,width:band,height:ih,class:"hit",tabindex:o.mini?-1:0,"aria-label":o.labels[i]},gHit));
+  const gM=el("g",{"pointer-events":"none"},svg);
+  const surface=css("--surface");
+  if(o.type==="bar"){
+    const gw=Math.min(band*(o.mini?0.72:0.62),o.mini?40:56);
+    for(let i=0;i<n;i++){
+      let acc=0;
+      o.series.forEach((se,si)=>{
+        const v=se.values[i];
+        if(v==null){ if(se.flags&&se.flags[i]&&!stack){const t=el("text",{x:cx(i),y:y(0)-5,"text-anchor":"middle",class:"nodata",style:`fill:${css("--crit-ink")}`},gM);t.textContent="!"} return;}
+        const x=cx(i)-gw/2;
+        if(stack){const top=y(acc+v),h=y(acc)-y(acc+v);
+          if(h>0){el("path",{d:si===lastNonZero(o.series,i)?barPath(x,top,gw,h,4):`M${x},${top}h${gw}v${h}h${-gw}Z`,fill:se.color},gM);
+            if(acc>0)el("line",{x1:x,x2:x+gw,y1:y(acc),y2:y(acc),stroke:surface,"stroke-width":2},gM)}
+          acc+=v;
+        } else {
+          const top=y(v),h=y(0)-y(v);
+          el("path",{d:barPath(x,top,gw,h,o.mini?2:4),fill:se.color},gM);
+          if(o.showLabels){const t=el("text",{x:cx(i),y:top-5,"text-anchor":"middle",class:"vlabel"},gM);t.textContent=compact(v,o.dec)}
+        }
+      });
+      if(stack&&o.showLabels&&acc>0){const t=el("text",{x:cx(i),y:y(acc)-5,"text-anchor":"middle",class:"vlabel"},gM);t.textContent=compact(acc,o.dec)}
+    }
+  } else {
+    o.series.forEach(se=>{
+      let d="",pen=false;
+      se.values.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+cx(i)+","+y(v);pen=true});
+      if(o.single&&!o.mini){
+        const idx=se.values.map((v,i)=>v!=null?i:-1).filter(i=>i>=0);
+        if(idx.length){let a="M"+cx(idx[0])+","+y(0);idx.forEach(i=>{a+="L"+cx(i)+","+y(se.values[i])});a+="L"+cx(idx[idx.length-1])+","+y(0)+"Z";el("path",{d:a,fill:se.color,"fill-opacity":.10},gM)}
+      }
+      el("path",{d,fill:"none",stroke:se.color,"stroke-width":o.mini?1.5:2,"stroke-linejoin":"round","stroke-linecap":"round"},gM);
+      se.values.forEach((v,i)=>{
+        if(v==null){ if(se.flags&&se.flags[i]){const t=el("text",{x:cx(i),y:y(0)-5,"text-anchor":"middle",class:"nodata",style:`fill:${css("--crit-ink")}`},gM);t.textContent="!"} return;}
+        if(!o.mini)el("circle",{cx:cx(i),cy:y(v),r:4,fill:se.color,stroke:surface,"stroke-width":2},gM);
+        if(o.showLabels){const t=el("text",{x:cx(i),y:y(v)-9,"text-anchor":"middle",class:"vlabel"},gM);t.textContent=compact(v,o.dec)}
+      });
+    });
+  }
+  if(o.avg!=null&&!o.mini){
+    const ay=y(o.avg);
+    el("line",{x1:m.l,x2:W-m.r,y1:ay,y2:ay,stroke:css("--ink-2"),"stroke-width":1,"stroke-dasharray":"4 4"},gM);
+    const t=el("text",{x:W-m.r,y:ay-5,"text-anchor":"end",style:`fill:${css("--ink-2")};font-weight:500`},gM);t.textContent="avg "+compact(o.avg,o.dec);
+  }
+  hits.forEach((r,i)=>{
+    const h=e=>{
+      const rows=o.series.map(se=>({k:se.name,color:se.color,v:se.values[i]!=null?fmt(se.values[i],o.dec)+unit:(se.flags&&se.flags[i]?se.flags[i]+" in sheet":"not reported")}));
+      if(o.series.length>1){const vals=o.series.map(se=>se.values[i]).filter(v=>v!=null);if(vals.length)rows.push({k:"Total",v:fmt(vals.reduce((a,b)=>a+b,0),o.dec)+unit})}
+      showTip(e,o.tipTitle?o.tipTitle(i):o.labels[i],rows)};
+    r.addEventListener("pointermove",h);r.addEventListener("focus",h);
+    r.addEventListener("pointerleave",hideTip);r.addEventListener("blur",hideTip);
+  });
+}
+
+// ---------- shared controls ----------
+function segInit(id,key){$(id).querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{S[key]=b.dataset.v;save();render()}))}
+function segSync(id,val){$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===val)))}
+function viewLast(){return S.view==="storage"?SLAST:S.view==="preservica"?PLAST:LAST}
+function buildMonthSels(){
+  [["#fromSel","from"],["#toSel","to"]].forEach(([id,k])=>{
+    const s=$(id);MONTHS_L.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m;s.appendChild(o)});
+    s.addEventListener("change",()=>{S.rangeCustom=true;S[k]=+s.value;if(S.from>S.to){if(k==="from")S.to=S.from;else S.from=S.to}save();render()});
+  });
+  $("#presetSeg").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    const [a,z]=presetMap()[b.dataset.p];S.from=a;S.to=z;S.rangeCustom=b.dataset.p!=="ytd";save();render()}));
+}
+function presetMap(){const L=Math.max(viewLast(),LAST,0);return {ytd:[0,L],q1:[0,2],q2:[3,5],q3:[6,8],q4:[9,11],l3:[Math.max(0,L-2),L]}}
+function presetSync(){const map=presetMap();$("#presetSeg").querySelectorAll("button").forEach(b=>{const [a,z]=map[b.dataset.p];b.setAttribute("aria-pressed",String(S.from===a&&S.to===z))})}
+
+function render(){
+  if(!["activity","storage","preservica"].includes(S.view))S.view="activity";
+  if(!S.rangeCustom){S.from=0;S.to=Math.max(LAST,SLAST,PLAST,0)}
+  // tabs
+  $("#tabs").hidden=tabsLocked;
+  document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.view===S.view;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1});
+  $("#view-activity").hidden=S.view!=="activity";$("#view-storage").hidden=S.view!=="storage";$("#view-preservica").hidden=S.view!=="preservica";
+  $("#catField").hidden=S.view!=="activity";
+  $("#fromSel").value=S.from;$("#toSel").value=S.to;presetSync();
+  const rng=rngText();
+  if(S.view==="activity"){
+    $("#subline").textContent=`Activity · ${rng} 2026 · figures reported through ${MONTHS_L[LAST]}`;
+    $("#footer").textContent="Figures from the DCDS tab of the DCDS_stats_2026 Google Sheet, which combines the DSU, SCUA, UNIM and Exhibits tabs. Months after the last reported month are treated as not yet reported, even where the formulas return 0.";
+    renderActivity(rng);
+  } else if(S.view==="preservica"){
+    $("#subline").textContent=`Preservica · ${rng} 2026 · `+(PLAST>=0?`figures reported through ${MONTHS_L[PLAST]}`:"no figures entered yet");
+    $("#footer").textContent="Figures from the Preservica tab of the DCDS_stats_2026 Google Sheet. Counts and terabytes are what Preservica held at the end of each month, so they are compared rather than added together. Rows for additions, checks this month and downloads are monthly amounts and are added up.";
+    renderPreservica(rng);
+  } else {
+    $("#subline").textContent=`Storage · ${rng} 2026 · `+(SLAST>=0?`figures reported through ${MONTHS_L[SLAST]}`:"no figures entered yet");
+    $("#footer").textContent="Figures from the Storage tab of the DCDS_stats_2026 Google Sheet. Each value is the terabytes held at a location at the end of the month, so months are compared, not added together.";
+    renderStorage(rng);
+  }
+}
+
+// ---------- ACTIVITY ----------
+function visibleRows(){return ROWS.filter(r=>S.cat==="All"||r.c===S.cat)}
+function ensureMetric(){
+  const rs=visibleRows().filter(hasData);
+  if(!rs.find(r=>r.k===S.metric)){const f=FEATURED.map(findRow).find(r=>r&&rs.includes(r));S.metric=f?f.k:(rs[0]&&rs[0].k)||null}
+}
+function flagPill(flags){
+  const s=document.createElement("span");s.className="pill crit";
+  s.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 10.5H1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 4.6v2.6M6 8.6v.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  s.appendChild(document.createTextNode(flags.length===1?`${MONTHS[flags[0].m]} ${flags[0].f}`:`${flags.length} error cells`));
+  s.title="Cell shows "+flags.map(f=>MONTHS[f.m]+": "+f.f).join(", ")+" in the spreadsheet; left out of the total";
+  return s;
+}
+function renderActivity(rng){
+  ensureMetric();
+  const cs=$("#catSel");cs.replaceChildren();
+  ["All",...new Set(ROWS.map(r=>r.c))].forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c==="All"?"All categories":catName(c);cs.appendChild(o)});
+  cs.value=S.cat;
+  segSync("#typeSeg",S.type);segSync("#valSeg",S.val);segSync("#sortSeg",S.sort);
+  $("#optLabels").checked=S.labels;$("#optAvg").checked=S.avg;$("#optZero").checked=S.zero;
+  renderTiles(rng);renderMain(rng);renderMulti();renderTable(rng);
+}
+function sparkline(vals,color,peakIdx){
+  const mx=Math.max(...vals.map(v=>v||0),1);
+  const sv=document.createElementNS(NS,"svg");sv.setAttribute("viewBox",`0 0 ${vals.length*10} 34`);sv.setAttribute("preserveAspectRatio","none");sv.setAttribute("aria-hidden","true");
+  vals.forEach((v,i)=>{const h=v?Math.max(1.5,(v/mx)*32):0;if(h)el("rect",{x:i*10+1.5,y:34-h,width:7,height:h,rx:1.5,fill:color,"fill-opacity":i===peakIdx?1:.55},sv);
+    else el("rect",{x:i*10+1.5,y:33,width:7,height:1,fill:css("--axis")},sv)});
+  return sv;
+}
+function renderTiles(rng){
+  const host=$("#tiles");host.replaceChildren();
+  let ms=S.cat==="All"?FEATURED:visibleRows().filter(r=>hasData(r)&&!allZero(r)).map(r=>r.k).slice(0,4);
+  ms=[...new Set(ms.map(findRow).filter(Boolean))];
+  const color=css("--s-dcds");
+  ms.forEach(r=>{
+    const st=rangeStats(r);
+    const b=document.createElement("button");b.className="tile";b.setAttribute("aria-pressed",String(r.k===S.metric));
+    b.addEventListener("click",()=>{S.metric=r.k;save();render();$("#mainTitle").scrollIntoView({block:"nearest",behavior:"smooth"})});
+    const nm=document.createElement("div");nm.className="t-name";nm.textContent=labelOf(r);
+    const val=document.createElement("div");val.className="t-val";val.textContent=st.n?fmt(st.total,st.dec):"—";
+    const meta=document.createElement("div");meta.className="t-meta";
+    const a=document.createElement("span");a.textContent=st.n?`${rng} total · avg ${fmt(st.avg,st.dec)}/mo`:"No figures in range";meta.appendChild(a);
+    if(st.flags.length)meta.appendChild(flagPill(st.flags));
+    b.append(nm,val,sparkline(slice(r.v),color,st.peak?st.peak.m-S.from:-1),meta);host.appendChild(b);
+  });
+  host.hidden=!ms.length;
+}
+function renderMain(rng){
+  const r=findRow(S.metric), chart=$("#mainChart");
+  const ms=$("#metricSel");ms.replaceChildren();
+  let curCat=null,grp=null;
+  visibleRows().filter(hasData).forEach(x=>{
+    if(x.c!==curCat){grp=document.createElement("optgroup");grp.label=catName(x.c);ms.appendChild(grp);curCat=x.c}
+    const o=document.createElement("option");o.value=x.k;o.textContent=labelOf(x)+(allZero(x)?" (all zero)":"");grp.appendChild(o)});
+  ms.onchange=()=>{S.metric=ms.value;save();render()};
+  if(!r){chart.replaceChildren();$("#mainTitle").textContent="No figures in this category yet";$("#mainStats").replaceChildren();$("#mainEyebrow").textContent=S.cat;return}
+  ms.value=r.k;
+  $("#mainEyebrow").textContent=catName(r.c);$("#mainTitle").textContent=labelOf(r);
+  const st=rangeStats(r), statsEl=$("#mainStats");statsEl.replaceChildren();
+  const add=(k,v)=>{const s=document.createElement("span");s.append(k+" ");const b=document.createElement("b");b.textContent=v;s.appendChild(b);statsEl.appendChild(s)};
+  const code=document.createElement("span");code.className="code";code.textContent=r.m;statsEl.appendChild(code);
+  add(`${rng} total`,st.n?fmt(st.total,st.dec):"—");
+  add("Monthly avg",st.n?fmt(st.avg,st.dec):"—");
+  if(st.peak)add("Peak",`${MONTHS[st.peak.m]} · ${fmt(st.peak.v,st.dec)}`);
+  if(st.flags.length)statsEl.appendChild(flagPill(st.flags));
+  const cum=S.val==="cum";
+  let vals=slice(r.v);if(cum){let s=0;vals=vals.map(v=>{if(v==null)return null;s+=v;return s})}
+  drawChart(chart,{labels:MONTHS.slice(S.from,S.to+1),series:[{name:"DCDS",color:css("--s-dcds"),values:vals,flags:slice(r.f)}],type:S.type,mode:"single",single:true,
+    height:window.innerWidth<640?240:300,showLabels:S.labels,avg:S.avg&&!cum&&st.n>1?st.avg:null,dec:st.dec,
+    aria:`${labelOf(r)}, ${rng}`,tipTitle:i=>MONTHS_L[S.from+i]+(cum?" (running total)":"")});
+}
+function renderMulti(){
+  const host=$("#multi");host.replaceChildren();
+  let rs=visibleRows().filter(hasData).filter(r=>S.zero||!allZero(r));
+  if(S.sort==="total")rs=[...rs].sort((a,b)=>rangeStats(b).total-rangeStats(a).total);
+  $("#multiTitle").textContent=`All metrics${S.cat!=="All"?" · "+S.cat:""}`;
+  const color=css("--s-dcds"), labels=MONTHS.slice(S.from,S.to+1);
+  rs.forEach(r=>{
+    const st=rangeStats(r);
+    const card=document.createElement("div");card.className="mini";card.setAttribute("aria-pressed",String(r.k===S.metric));
+    card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",`Chart ${labelOf(r)}`);
+    const pick=()=>{S.metric=r.k;save();render();$("#mainTitle").scrollIntoView({block:"center",behavior:"smooth"})};
+    card.addEventListener("click",pick);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+    const top=document.createElement("div");top.className="m-top";
+    const nm=document.createElement("div");nm.className="m-name";nm.textContent=labelOf(r);
+    const v=document.createElement("div");v.className="m-val";v.textContent=st.n?fmt(st.total,st.dec):"—";
+    top.append(nm,v);
+    const sub=document.createElement("div");sub.className="m-sub";
+    const c=document.createElement("span");c.className="code";c.textContent=`${catName(r.c)} · ${r.m}`;sub.appendChild(c);
+    if(st.flags.length)sub.appendChild(flagPill(st.flags));
+    const ch=document.createElement("div");ch.className="chart";
+    card.append(top,sub,ch);host.appendChild(card);
+    drawChart(ch,{labels,series:[{name:labelOf(r),color,values:slice(r.v),flags:slice(r.f)}],type:"bar",mode:"single",height:74,mini:true,dec:st.dec,tipTitle:i=>MONTHS_L[S.from+i]});
+  });
+  const empties=visibleRows().filter(r=>!hasData(r)), list=$("#emptyList");list.replaceChildren();
+  empties.forEach(r=>{const s=document.createElement("span");s.textContent=`${catName(r.c)} · ${r.m}`;list.appendChild(s)});
+  $("#emptyWrap").hidden=!empties.length;
+}
+const csvLine=l=>l.map(x=>{const s=String(x);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(",");
+let lastCSV="", sCSV="";
+function renderTable(rng){
+  const t=$("#tbl");t.replaceChildren();
+  const cols=MONTHS.slice(S.from,S.to+1);
+  const thead=document.createElement("thead"),hr=document.createElement("tr");
+  ["Metric",...cols,rng+" total"].forEach(h=>{const th=document.createElement("th");th.textContent=h;hr.appendChild(th)});
+  thead.appendChild(hr);t.appendChild(thead);
+  const tb=document.createElement("tbody");let cur=null;
+  const csv=[["Category","Metric",...cols,"Total"]];
+  visibleRows().forEach(r=>{
+    if(!hasData(r)&&!S.zero)return;
+    if(r.c!==cur){cur=r.c;const tr=document.createElement("tr");tr.className="catrow";const td=document.createElement("td");td.className="cat";td.colSpan=cols.length+2;td.textContent=catName(r.c);tr.appendChild(td);tb.appendChild(tr)}
+    const st=rangeStats(r), tr=document.createElement("tr");if(r.k===S.metric)tr.className="sel";
+    tr.addEventListener("click",()=>{if(!hasData(r))return;S.metric=r.k;save();render()});
+    const td0=document.createElement("td");td0.textContent=labelOf(r);td0.title=r.m;tr.appendChild(td0);
+    const line=[r.c,r.m];
+    for(let i=S.from;i<=S.to;i++){
+      const td=document.createElement("td"),v=r.v[i],f=r.f[i];
+      if(f){const p=document.createElement("span");p.className="pill crit";p.textContent="⚠ "+f;td.appendChild(p);line.push(f)}
+      else if(v==null){td.textContent="—";td.className="na";line.push("")}
+      else{td.textContent=fmt(v,st.dec);line.push(v)}
+      tr.appendChild(td);
+    }
+    const tt=document.createElement("td");tt.className="tot";tt.textContent=st.n?fmt(st.total,st.dec):"—";tr.appendChild(tt);line.push(st.n?+st.total.toFixed(4):"");
+    tb.appendChild(tr);csv.push(line);
+  });
+  t.appendChild(tb);lastCSV=csv.map(csvLine).join("\n");
+}
+
+// ---------- STORAGE ----------
+function activeLocs(){return LOCS.filter(l=>!S.locOff.includes(l.key))}
+function locStats(l){
+  const vs=slice(l.row.v);let first=null,latest=null;
+  vs.forEach((v,i)=>{if(v!=null){if(first==null)first={v,m:S.from+i};latest={v,m:S.from+i}}});
+  return {first,latest,change:first&&latest&&latest.m!==first.m?latest.v-first.v:null};
+}
+function totalAt(i,locs){const vals=locs.map(l=>l.row.v[i]).filter(v=>v!=null);return vals.length?{v:vals.reduce((a,b)=>a+b,0),n:vals.length}:null}
+function changeText(c,fromM){
+  if(c==null)return null;
+  const s=c>0?"▲ +":c<0?"▼ −":"";return `${s}${fmt(Math.abs(c),true)} TB since ${MONTHS[fromM]}`;
+}
+function renderStorage(rng){
+  segSync("#sTypeSeg",S.sType);$("#sOptLabels").checked=S.sLabels;
+  const locs=activeLocs(), any=SLAST>=0;
+  // chips
+  const chips=$("#locChips");chips.replaceChildren();
+  LOCS.forEach(l=>{const b=document.createElement("button");b.className="chip";const on=!S.locOff.includes(l.key);b.setAttribute("aria-pressed",String(on));
+    const sw=document.createElement("span");sw.className="sw";sw.style.background=css(l.color);b.append(sw,document.createTextNode(l.name));
+    b.addEventListener("click",()=>{S.locOff=on?[...S.locOff,l.key]:S.locOff.filter(k=>k!==l.key);save();render()});chips.appendChild(b)});
+  // range totals
+  let lastIdx=-1,firstIdx=-1;
+  for(let i=S.from;i<=S.to;i++){if(totalAt(i,locs)){if(firstIdx<0)firstIdx=i;lastIdx=i}}
+  // tiles
+  const host=$("#sTiles");host.replaceChildren();
+  const tile=(name,swColor,value,meta,cls)=>{const d=document.createElement("div");d.className="tile"+(cls?" "+cls:"");
+    const nm=document.createElement("div");nm.className="t-name";if(swColor){const s=document.createElement("span");s.className="keydot";s.style.background=swColor;s.style.marginRight="0";nm.appendChild(s)}nm.appendChild(document.createTextNode(name));
+    const v=document.createElement("div");v.className="t-val";if(value==null){v.textContent="—"}else{v.textContent=fmt(value,true);const sm=document.createElement("small");sm.textContent="TB";v.appendChild(sm)}
+    const mt=document.createElement("div");mt.className="t-meta";meta.forEach(x=>{const s=document.createElement("span");s.textContent=x;mt.appendChild(s)});
+    d.append(nm,v,mt);host.appendChild(d)};
+  if(lastIdx>=0){
+    const tl=totalAt(lastIdx,locs), tf=totalAt(firstIdx,locs);
+    const meta=[`Total stored, end of ${MONTHS_L[lastIdx]}`];const ct=changeText(lastIdx!==firstIdx?tl.v-tf.v:null,firstIdx);if(ct)meta.push(ct);
+    const missing=locs.filter(l=>l.row.v[lastIdx]==null).map(l=>l.name);if(missing.length)meta.push(`Not reported for ${MONTHS[lastIdx]}: ${missing.join(", ")}`);
+    tile(locs.length===LOCS.length?"All locations":"Selected locations",null,tl.v,meta,"total");
+  } else tile("All locations",null,null,[any?"No figures in the selected months":"No figures entered yet"],"total");
+  LOCS.forEach(l=>{const st=locStats(l);const meta=[];
+    if(st.latest){meta.push(`End of ${MONTHS_L[st.latest.m]}`);const ct=changeText(st.change,st.first.m);if(ct)meta.push(ct)}else meta.push(l.row.v.some(v=>v!=null)?"No figures in the selected months":"No figures entered yet");
+    if(l.tier&&l.tier!==l.name&&!l.name.startsWith(l.tier))meta.unshift(l.tier);tile(l.name,css(l.color),st.latest?st.latest.v:null,meta)});
+  // stats + chart
+  const stats=$("#sStats");stats.replaceChildren();
+  const chart=$("#sChart");chart.replaceChildren();
+  if(lastIdx<0){
+    const e=document.createElement("div");e.className="empty";
+    const b=document.createElement("b");b.textContent=any?"No storage figures in these months":"No storage figures entered yet";
+    const s=document.createElement("span");s.textContent=any?"Pick a different month range to see stored terabytes by location.":"Month-end terabytes for each location will appear here once they are entered in the Storage tab.";
+    e.append(b,s);chart.appendChild(e);
+    const sp=document.createElement("span");sp.textContent=`${LOCS.length} locations tracked: ${LOCS.map(l=>l.name).join(", ")}`;stats.appendChild(sp);
+  } else {
+    const tl=totalAt(lastIdx,locs);
+    const add=(k,v)=>{const s=document.createElement("span");s.append(k+" ");const bb=document.createElement("b");bb.textContent=v;s.appendChild(bb);stats.appendChild(s)};
+    add(`Total at end of ${MONTHS[lastIdx]}`,fmt(tl.v,true)+" TB");
+    let peak=null;for(let i=S.from;i<=S.to;i++){const t=totalAt(i,locs);if(t&&(!peak||t.v>peak.v))peak={v:t.v,m:i}}
+    if(peak)add("Highest",`${MONTHS[peak.m]} · ${fmt(peak.v,true)} TB`);
+    drawChart(chart,{labels:MONTHS.slice(S.from,S.to+1),series:locs.map(l=>({name:l.name,color:css(l.color),values:slice(l.row.v),flags:slice(l.row.f)})),
+      type:S.sType==="stack"?"bar":"line",mode:S.sType==="stack"?"stack":"single",single:false,height:window.innerWidth<640?240:300,
+      showLabels:S.sLabels,dec:true,unit:"TB",aria:`Stored terabytes by location, ${rng}`,tipTitle:i=>"End of "+MONTHS_L[S.from+i]});
+  }
+  renderStorageTable();
+}
+function renderStorageTable(){
+  const t=$("#sTbl");t.replaceChildren();
+  const cols=MONTHS.slice(S.from,S.to+1);
+  const thead=document.createElement("thead"),hr=document.createElement("tr");
+  ["Location",...cols,"Latest","Change"].forEach(h=>{const th=document.createElement("th");th.textContent=h;hr.appendChild(th)});
+  thead.appendChild(hr);t.appendChild(thead);
+  const tb=document.createElement("tbody");const csv=[["Location",...cols.map(c=>c+" (TB)"),"Latest (TB)","Change (TB)"]];
+  const cell=(tr,v,cls)=>{const td=document.createElement("td");if(v==null){td.textContent="—";td.className="na"}else{td.textContent=typeof v==="string"?v:fmt(v,true)}if(cls)td.classList.add(cls);tr.appendChild(td)};
+  LOCS.forEach(l=>{
+    const tr=document.createElement("tr");const td0=document.createElement("td");const k=document.createElement("span");k.className="keydot";k.style.background=css(l.color);td0.append(k,document.createTextNode(l.name));if(l.tier&&l.tier!==l.name&&!l.name.startsWith(l.tier)){const tc=document.createElement("span");tc.className="code";tc.style.marginLeft="6px";tc.textContent=l.tier;td0.appendChild(tc)}tr.appendChild(td0);
+    const line=[l.tier?l.tier+" · "+l.name:l.name];
+    for(let i=S.from;i<=S.to;i++){const v=l.row.v[i],f=l.row.f[i];
+      if(f){const td=document.createElement("td");const p=document.createElement("span");p.className="pill crit";p.textContent="⚠ "+f;td.appendChild(p);tr.appendChild(td);line.push(f)}
+      else{cell(tr,v);line.push(v==null?"":v)}}
+    const st=locStats(l);cell(tr,st.latest?st.latest.v:null,"tot");cell(tr,st.change==null?null:(st.change>0?"+":st.change<0?"−":"")+fmt(Math.abs(st.change),true));
+    line.push(st.latest?st.latest.v:"",st.change==null?"":+st.change.toFixed(4));
+    tb.appendChild(tr);csv.push(line);
+  });
+  const tr=document.createElement("tr");tr.className="totalrow";const td0=document.createElement("td");td0.textContent="All locations";tr.appendChild(td0);
+  const line=["All locations"];let first=null,latest=null,nRep=0;
+  for(let i=S.from;i<=S.to;i++){const tt=totalAt(i,LOCS);cell(tr,tt?tt.v:null);line.push(tt?+tt.v.toFixed(4):"");if(tt){nRep++;if(first==null)first=tt.v;latest=tt.v}}
+  cell(tr,latest,"tot");const ch=nRep>1?latest-first:null;cell(tr,ch==null?null:(ch>0?"+":ch<0?"−":"")+fmt(Math.abs(ch),true));
+  line.push(latest==null?"":latest,ch==null?"":+ch.toFixed(4));
+  tb.appendChild(tr);csv.push(line);
+  t.appendChild(tb);sCSV=csv.map(csvLine).join("\n");
+}
+
+// ---------- PRESERVICA ----------
+// Rows whose figures are monthly amounts (added together); everything else is a month-end level.
+const P_FLOW=r=>/Added|ThisMonth/i.test(r.m)||/^(Additions|AssetsAddedByKind|Use)$/i.test(r.c);
+const P_IS_TB=r=>/^#\s?TB/i.test(r.m);
+const P_LABELS={
+ "#Collections":"Collections","#Folders":"Folders","#Assets":"Assets","#Files":"Files",
+ "#TBStored":"Total stored","#TBHot":"Hot storage","#TBCold":"Cold storage","#TBContent":"Content","#TBAdded":"Added",
+ "#TBPreservation":"Preservation","#TBAccess":"Access","#TBCurrentGenerations":"Current generations","#TBOlderGenerations":"Older generations",
+ "#TBOriginalFiles":"Original files","#TBMigratedFiles":"Migrated files","#TBDuplicates":"Duplicates","#DuplicateFiles":"Duplicate files",
+ "#FilesCheckedThisMonth":"Files checked this month","#FilesFailedLastCheck":"Files that failed their last check","#FilesNeverChecked":"Files never checked",
+ "#Assets open":"Open assets","#CollectionsAdded":"Collections added","#AssetsAdded":"Assets added","#Downloads":"Downloads",
+ "#TBIR":"Institutional Repository","#TBSCUA":"Special Collections & University Archives"
+};
+const P_GROUPS={
+ AssetsByKind:"Assets by kind",AssetsAddedByKind:"Assets added, by kind",FormatGroups:"Assets by format group",
+ AssetsByFileType:"Assets by file type",FilesByFileType:"Files by file type",TBByFileType:"Storage by file type",
+ TBByCollection:"Storage by collection",StorageLocations:"Storage by location",Tiers:"Files by storage tier"
+};
+const P_NOT_BREAKDOWN=/^(Content|Additions|Storage|Integrity|Use|SecurityTags)$/i;
+const P_TILES=[["Content|#Assets"],["Content|#Files"],["Content|#Collections"],["Storage|#TBStored"],["Additions|#AssetsAdded"],["Storage|#TBAdded"]];
+const sentence=s=>{s=camel(s).trim();return s.charAt(0).toUpperCase()+s.slice(1).replace(/ ([A-Z])([a-z])/g,(m,a,b)=>" "+a.toLowerCase()+b)};
+function pItem(r){
+  if(P_LABELS[r.m])return P_LABELS[r.m];
+  let s=r.m.replace(/^#\s*/,"").replace(/^(TB|Assets|Files)\s+/,"");
+  s=s.replace(/^TB(?=[A-Z])/,"");
+  if(/^Tiers$/i.test(r.c))s=s.replace(/^Files(?=[A-Z])/,"");
+  if(/AddedByKind$/i.test(r.c))s=s.replace(/Added$/,"");
+  return /^\./.test(s)||/\s/.test(s)?s:sentence(s);
+}
+const pLabel=r=>pItem(r)+(P_IS_TB(r)&&!/\(TB\)/.test(pItem(r))?" (TB)":"");
+const pGroupTitle=c=>P_GROUPS[c]||catName(c);
+function pFind(k){return PROWS.find(r=>r.k===k)||PROWS.find(r=>r.m===String(k).split("|").pop())}
+function pStats(r){
+  const vs=slice(r.v);let first=null,latest=null,total=0,n=0;
+  vs.forEach((v,i)=>{if(v!=null){n++;total+=v;if(first==null)first={v,m:S.from+i};latest={v,m:S.from+i}}});
+  return {first,latest,total,n,flow:P_FLOW(r),dec:isDec(r.v)||P_IS_TB(r),change:first&&latest&&latest.m!==first.m?latest.v-first.v:null};
+}
+function pFmt(v,r){return v==null?"—":fmt(v,isDec(r.v)||P_IS_TB(r))+(P_IS_TB(r)?" TB":"")}
+function pChangeText(c,fromM,r){
+  if(c==null)return null;
+  if(Math.abs(c)<1e-12)return `No change since ${MONTHS[fromM]}`;
+  return `${c>0?"▲ +":"▼ −"}${fmt(Math.abs(c),isDec(r.v)||P_IS_TB(r))}${P_IS_TB(r)?" TB":""} since ${MONTHS[fromM]}`;
+}
+function renderPreservica(rng){
+  segSync("#pTypeSeg",S.pType);segSync("#pValSeg",S.pVal);segSync("#pSortSeg",S.pSort);$("#pOptLabels").checked=S.pLabels;
+  const color=css("--s-pres");
+  // tiles
+  const host=$("#pTiles");host.replaceChildren();
+  P_TILES.map(([k])=>pFind(k)).filter(Boolean).forEach(r=>{
+    const st=pStats(r);
+    const b=document.createElement("button");b.className="tile";b.setAttribute("aria-pressed",String(r.k===S.pMetric));
+    b.addEventListener("click",()=>{S.pMetric=r.k;save();render();$("#pTitle").scrollIntoView({block:"nearest",behavior:"smooth"})});
+    const nm=document.createElement("div");nm.className="t-name";nm.textContent=st.flow?pItem(r):(P_IS_TB(r)?"Stored (TB)":pItem(r));
+    if(r.m==="#TBAdded")nm.textContent="Added (TB)";
+    const val=document.createElement("div");val.className="t-val";
+    const shown=st.flow?(st.n?st.total:null):(st.latest?st.latest.v:null);
+    if(shown==null)val.textContent="—";else{val.textContent=fmt(shown,st.dec);if(P_IS_TB(r)){const sm=document.createElement("small");sm.textContent="TB";val.appendChild(sm)}}
+    const meta=document.createElement("div");meta.className="t-meta";
+    const add=t=>{const s=document.createElement("span");s.textContent=t;meta.appendChild(s)};
+    if(st.flow){add(st.n?`${rng} total`:"No figures in range")}
+    else if(st.latest){add(`End of ${MONTHS_L[st.latest.m]}`);const ct=pChangeText(st.change,st.first.m,r);if(ct)add(ct)}
+    else add("No figures in range");
+    b.append(nm,val,sparkline(slice(r.v),color,st.latest?st.latest.m-S.from:-1),meta);host.appendChild(b);
+  });
+  renderPBreakdown(rng);renderPIntegrity();renderPTrend(rng);renderPTable(rng);
+}
+function pGroups(){
+  const order=[],by={};
+  PROWS.forEach(r=>{if(P_NOT_BREAKDOWN.test(r.c))return;(by[r.c]=by[r.c]||[]).push(r);if(!order.includes(r.c))order.push(r.c)});
+  return order.filter(c=>by[c].length>=2&&by[c].some(hasData)).map(c=>({c,rows:by[c]}));
+}
+function renderPBreakdown(rng){
+  const groups=pGroups(), sel=$("#pGroupSel");sel.replaceChildren();
+  groups.forEach(g=>{const o=document.createElement("option");o.value=g.c;o.textContent=pGroupTitle(g.c);sel.appendChild(o)});
+  if(!groups.find(g=>g.c===S.pGroup))S.pGroup=groups[0]?groups[0].c:null;
+  sel.value=S.pGroup||"";sel.onchange=()=>{S.pGroup=sel.value;save();render()};
+  const bars=$("#pBars");bars.replaceChildren();const stats=$("#pGroupStats");stats.replaceChildren();
+  const g=groups.find(x=>x.c===S.pGroup);
+  if(!g){$("#pGroupTitle").textContent="No breakdowns yet";return}
+  $("#pGroupTitle").textContent=pGroupTitle(g.c);
+  const flow=g.rows.every(P_FLOW), tb=g.rows.some(P_IS_TB);
+  let month=-1;
+  if(!flow){for(let i=S.from;i<=S.to;i++)if(g.rows.some(r=>r.v[i]!=null))month=i}
+  let items=g.rows.map((r,idx)=>{let v=null;
+    if(flow){const vs=slice(r.v).filter(x=>x!=null);v=vs.length?vs.reduce((a,b)=>a+b,0):null}
+    else v=month>=0?r.v[month]:null;
+    return {r,idx,v}});
+  const s=document.createElement("span");
+  if(flow)s.textContent=`${rng} total`;else s.textContent=month>=0?`End of ${MONTHS_L[month]}`:"No figures in the selected months";
+  stats.appendChild(s);
+  const sum=items.reduce((a,x)=>a+(x.v||0),0);
+  if(sum>0){const t=document.createElement("span");t.append("Total ");const bb=document.createElement("b");bb.textContent=fmt(sum,tb||items.some(x=>x.v!=null&&x.v%1))+(tb?" TB":"");t.appendChild(bb);stats.appendChild(t)}
+  if(S.pSort==="size")items.sort((a,b)=>(b.v||0)-(a.v||0)||a.idx-b.idx);
+  const mx=Math.max(...items.map(x=>x.v||0),0);
+  if(!items.some(x=>x.v!=null)){const e=document.createElement("div");e.className="empty";const b=document.createElement("b");b.textContent="No figures for these months";const sp=document.createElement("span");sp.textContent="Pick a range that includes a month with Preservica figures.";e.append(b,sp);bars.appendChild(e);return}
+  items.forEach(x=>{
+    const row=document.createElement("div");row.className="hbar";
+    const lab=document.createElement("div");lab.className="hb-label";lab.textContent=pItem(x.r);lab.title=x.r.m;
+    const track=document.createElement("div");track.className="hb-track";
+    const fill=document.createElement("div");fill.className="hb-fill";fill.style.width=(mx>0&&x.v?Math.max(0.6,(x.v/mx)*100):0)+"%";fill.style.background=css("--s-pres");track.appendChild(fill);
+    const val=document.createElement("div");val.className="hb-val";
+    const b=document.createElement("b");b.textContent=x.v==null?"—":fmt(x.v,tb||isDec(x.r.v))+(tb&&x.v!=null?" TB":"");val.appendChild(b);
+    if(x.v!=null&&sum>0){const pc=document.createElement("span");pc.textContent=(x.v/sum*100<1&&x.v>0?"<1":Math.round(x.v/sum*100))+"%";val.appendChild(pc)}
+    row.append(lab,track,val);bars.appendChild(row);
+  });
+}
+function renderPIntegrity(){
+  const host=$("#pIntegrity");host.replaceChildren();const stats=$("#pIntStats");stats.replaceChildren();
+  const ck=pFind("Integrity|#FilesCheckedThisMonth"),fl=pFind("Integrity|#FilesFailedLastCheck"),nv=pFind("Integrity|#FilesNeverChecked"),fi=pFind("Content|#Files");
+  let m=-1;for(let i=S.from;i<=S.to;i++)if([ck,fl,nv].some(r=>r&&r.v[i]!=null))m=i;
+  if(m<0){const e=document.createElement("div");e.className="empty";const b=document.createElement("b");b.textContent="No integrity figures in these months";e.appendChild(b);host.appendChild(e);return}
+  const at=r=>r&&r.v[m]!=null?r.v[m]:null;
+  const checked=at(ck),failed=at(fl),never=at(nv);let files=at(fi);
+  if(files==null&&never!=null&&checked!=null)files=null;
+  const sp=document.createElement("span");sp.textContent=`End of ${MONTHS_L[m]}`;stats.appendChild(sp);
+  const nums=document.createElement("div");nums.className="int-nums";
+  const num=(label,v,note)=>{const d=document.createElement("div");const l=document.createElement("div");l.className="t-name";l.textContent=label;const n=document.createElement("div");n.className="int-val";n.textContent=v==null?"—":fmt(v,false);d.append(l,n);if(note){const t=document.createElement("div");t.className="t-meta";t.textContent=note;d.appendChild(t)}nums.appendChild(d)};
+  num("Checked this month",checked,files?`${Math.round((checked||0)/files*100)}% of ${fmt(files,false)} files`:null);
+  num("Never checked",never,files&&never!=null?`${Math.round(never/files*100)}% of files`:null);
+  num("Failed last check",failed,null);
+  host.appendChild(nums);
+  // status pills (icon + label, never colour alone)
+  const pills=document.createElement("div");pills.className="int-pills";
+  const pill=(cls,icon,text)=>{const s=document.createElement("span");s.className="pill "+cls;s.textContent=icon+" "+text;pills.appendChild(s)};
+  if(failed!=null)failed>0?pill("crit","⚠",`${fmt(failed,false)} file${failed===1?"":"s"} failed their last check`):pill("good","✓","No failed checks");
+  if(never!=null&&never>0)pill(files&&never/files>=0.5?"warn":"neutral","◔",`${fmt(never,false)} file${never===1?"":"s"} not yet checked`);
+  host.appendChild(pills);
+  // meter: files checked at least once vs never checked
+  if(files&&never!=null){
+    const once=Math.max(files-never,0);
+    const meter=document.createElement("div");meter.className="meter";meter.setAttribute("role","img");meter.setAttribute("aria-label",`${fmt(once,false)} files checked at least once, ${fmt(never,false)} never checked`);
+    const a=document.createElement("div");a.style.width=(once/files*100)+"%";a.style.background=css("--s-pres");
+    const b=document.createElement("div");b.style.width=(never/files*100)+"%";b.style.background=css("--warn");
+    meter.append(a,b);host.appendChild(meter);
+    const lg=document.createElement("div");lg.className="legend";
+    [[css("--s-pres"),`Checked at least once · ${fmt(once,false)}`],[css("--warn"),`Never checked · ${fmt(never,false)}`]].forEach(([c,t])=>{const s=document.createElement("span");const k=document.createElement("i");k.style.cssText=`width:10px;height:10px;border-radius:2px;background:${c};display:inline-block`;s.append(k,document.createTextNode(t));lg.appendChild(s)});
+    host.appendChild(lg);
+  }
+}
+function renderPTrend(rng){
+  const ms=$("#pMetricSel");ms.replaceChildren();let cur=null,grp=null;
+  PROWS.filter(hasData).forEach(r=>{if(r.c!==cur){grp=document.createElement("optgroup");grp.label=pGroupTitle(r.c);ms.appendChild(grp);cur=r.c}
+    const o=document.createElement("option");o.value=r.k;o.textContent=pLabel(r);grp.appendChild(o)});
+  let r=pFind(S.pMetric);if(!r||!hasData(r)){r=pFind("Content|#Assets")||PROWS.find(hasData);if(r)S.pMetric=r.k}
+  ms.onchange=()=>{S.pMetric=ms.value;save();render()};
+  const chart=$("#pChart"),stats=$("#pStats");stats.replaceChildren();
+  if(!r){chart.replaceChildren();$("#pTitle").textContent="No Preservica figures yet";$("#pEyebrow").textContent="";return}
+  ms.value=r.k;
+  const st=pStats(r);
+  $("#pEyebrow").textContent=`${pGroupTitle(r.c)} · ${st.flow?"amount each month":"month-end level"}`;
+  $("#pTitle").textContent=pLabel(r);
+  const add=(k,v)=>{const s=document.createElement("span");s.append(k+" ");const b=document.createElement("b");b.textContent=v;s.appendChild(b);stats.appendChild(s)};
+  const code=document.createElement("span");code.className="code";code.textContent=r.m;stats.appendChild(code);
+  if(st.flow){add(`${rng} total`,st.n?pFmt(st.total,r):"—");add("Monthly avg",st.n?pFmt(st.total/st.n,r):"—")}
+  else{add(st.latest?`End of ${MONTHS[st.latest.m]}`:"Latest",st.latest?pFmt(st.latest.v,r):"—");const ct=pChangeText(st.change,st.first?st.first.m:0,r);if(ct){const s=document.createElement("span");s.textContent=ct;stats.appendChild(s)}}
+  // running total only makes sense for monthly amounts
+  $("#pValSeg").querySelectorAll("button").forEach(b=>{if(b.dataset.v==="cum"){b.disabled=!st.flow;b.style.opacity=st.flow?"":".45";b.title=st.flow?"":"Month-end levels aren’t added together"}});
+  const cum=st.flow&&S.pVal==="cum";
+  let vals=slice(r.v);if(cum){let s=0;vals=vals.map(v=>{if(v==null)return null;s+=v;return s})}
+  drawChart(chart,{labels:MONTHS.slice(S.from,S.to+1),series:[{name:pLabel(r),color:css("--s-pres"),values:vals,flags:slice(r.f)}],type:S.pType,mode:"single",single:true,
+    height:window.innerWidth<640?240:280,showLabels:S.pLabels,dec:st.dec,unit:P_IS_TB(r)?"TB":"",aria:`${pLabel(r)}, ${rng}`,
+    tipTitle:i=>(st.flow?"":"End of ")+MONTHS_L[S.from+i]+(cum?" (running total)":"")});
+}
+let pCSV="";
+function renderPTable(rng){
+  const t=$("#pTbl");t.replaceChildren();
+  const cols=MONTHS.slice(S.from,S.to+1);
+  const thead=document.createElement("thead"),hr=document.createElement("tr");
+  ["Metric",...cols,"Latest / total"].forEach(h=>{const th=document.createElement("th");th.textContent=h;hr.appendChild(th)});
+  thead.appendChild(hr);t.appendChild(thead);
+  const tb=document.createElement("tbody");let cur=null;const csv=[["Category","Metric","Kind",...cols,"Latest or total"]];
+  PROWS.forEach(r=>{
+    if(!hasData(r))return;
+    if(r.c!==cur){cur=r.c;const tr=document.createElement("tr");tr.className="catrow";const td=document.createElement("td");td.className="cat";td.colSpan=cols.length+2;td.textContent=pGroupTitle(r.c);tr.appendChild(td);tb.appendChild(tr)}
+    const st=pStats(r),tr=document.createElement("tr");if(r.k===S.pMetric)tr.className="sel";
+    tr.addEventListener("click",()=>{S.pMetric=r.k;save();render();$("#pTitle").scrollIntoView({block:"center",behavior:"smooth"})});
+    const td0=document.createElement("td");td0.textContent=pLabel(r);td0.title=r.m;if(st.flow){const c=document.createElement("span");c.className="code";c.textContent="monthly";td0.appendChild(c)}tr.appendChild(td0);
+    const line=[r.c,r.m,st.flow?"monthly amount":"month-end level"];
+    for(let i=S.from;i<=S.to;i++){const td=document.createElement("td"),v=r.v[i],f=r.f[i];
+      if(f){const p=document.createElement("span");p.className="pill crit";p.textContent="⚠ "+f;td.appendChild(p);line.push(f)}
+      else if(v==null){td.textContent="—";td.className="na";line.push("")}
+      else{td.textContent=fmt(v,st.dec);line.push(v)}
+      tr.appendChild(td)}
+    const tt=document.createElement("td");tt.className="tot";
+    const sv=st.flow?(st.n?st.total:null):(st.latest?st.latest.v:null);
+    tt.textContent=sv==null?"—":fmt(sv,st.dec);tr.appendChild(tt);line.push(sv==null?"":+sv.toFixed(6));
+    tb.appendChild(tr);csv.push(line);
+  });
+  t.appendChild(tb);pCSV=csv.map(csvLine).join("\n");
+}
+
+// ---------- init ----------
+buildMonthSels();
+segInit("#typeSeg","type");segInit("#valSeg","val");segInit("#sortSeg","sort");segInit("#sTypeSeg","sType");segInit("#pTypeSeg","pType");segInit("#pValSeg","pVal");segInit("#pSortSeg","pSort");
+document.querySelectorAll("#tabs button").forEach(b=>{
+  b.addEventListener("click",()=>{S.view=b.dataset.view;save();render()});
+  b.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const vs=["activity","storage","preservica"];S.view=vs[(vs.indexOf(S.view)+(e.key==="ArrowRight"?1:2))%3];save();render();$("#tab-"+S.view).focus()}});
+});
+$("#catSel").addEventListener("change",e=>{S.cat=e.target.value;save();render()});
+$("#optLabels").addEventListener("change",e=>{S.labels=e.target.checked;save();render()});
+$("#optAvg").addEventListener("change",e=>{S.avg=e.target.checked;save();render()});
+$("#optZero").addEventListener("change",e=>{S.zero=e.target.checked;save();render()});
+$("#sOptLabels").addEventListener("change",e=>{S.sLabels=e.target.checked;save();render()});
+function copyBtn(btn,msg,get){$(btn).addEventListener("click",()=>{const m=$(msg);
+  try{navigator.clipboard.writeText(get()).then(()=>{m.textContent="Copied"},()=>{m.textContent="Copy blocked here; select the table instead"})}catch(e){m.textContent="Copy blocked here; select the table instead"}
+  setTimeout(()=>m.textContent="",2500)})}
+copyBtn("#copyBtn","#copyMsg",()=>lastCSV);copyBtn("#pCopyBtn","#pCopyMsg",()=>pCSV);
+$("#pOptLabels").addEventListener("change",e=>{S.pLabels=e.target.checked;save();render()});copyBtn("#sCopyBtn","#sCopyMsg",()=>sCSV);
+addEventListener("hashchange",()=>{const h=(location.hash||"").replace("#","");if(/^(activity|storage|preservica)(-only)?$/.test(h)){S.view=h.split("-")[0];tabsLocked=h.endsWith("-only");render()}});
+render();
+loadLive();
+function postHeight(){try{parent.postMessage({type:"dcds-dashboard-height",height:document.documentElement.scrollHeight},"*")}catch(e){}}
+new ResizeObserver(postHeight).observe(document.body);addEventListener("load",postHeight);
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,120)});
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+addEventListener("scroll",hideTip,{passive:true});
+</script>
+</body>
+</html>

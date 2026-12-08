@@ -1,0 +1,462 @@
+﻿cd_id,box,title,year_raw,year_start,year_end,date_type,year_label,sport,result,is_success,is_partial,is_failed,no_date_flag,files_corrupted,notes,date_digitized,date_ymd
+1,1,Men's Basketball_UNIvISU_UNIvTexas_2000,2000-2012,2000,2012,Year range,2000-2012,Men's Basketball,Success,1,0,0,0,,,2026-08-27,20260827
+2,1,Men's Basketball_Tennis_Women's_Tennis_2000-2001,2000-2001,2000,2001,Year range,2000-2001,Men's Basketball,Partial,0,1,0,0,,Corrupted,2026-08-27,20260827
+3,1,Men's Basketball_ImagesforProgram_2003,2003,2003,2003,Single year,2003,Men's Basketball,Success,1,0,0,0,,,2026-08-27,20260827
+4,1,Men's Basketball_ExhibitionGames_2003-11,2003,2003,2003,Single year,2003,Men's Basketball,Success,1,0,0,0,,,2026-08-27,20260827
+5,1,Men's Basketball_Images_for_Program_2003,2003,2003,2003,Single year,2003,Men's Basketball,Success,1,0,0,0,,,2026-08-27,20260827
+6,1,Men's Basketball_UNIvFurman_ActionShots_2003,2003,2003,2003,Single year,2003,Men's Basketball,Success,1,0,0,0,,,2026-08-27,20260827
+7,1,Men's Basketball_UNIvIowa_ActionShots_2003,2003,2003,2003,Single year,2003,Men's Basketball,Success,1,0,0,0,,,2026-08-27,20260827
+8,1,Men's Basketball_UNIvWayneSt_undated,Unknown,,,No date,No date,Men's Basketball,Success,1,0,0,1,,,2026-08-27,20260827
+9,1,Men's Basketball_Previous_Coaches,Unknown,,,No date,No date,Men's Basketball,Success,1,0,0,1,,,2026-08-27,20260827
+10,1,Baseball_ActionShots_2008,2008,2008,2008,Single year,2008,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+11,1,Baseball_MediaGuidePictures_2008,2008,2008,2008,Single year,2008,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+12,1,Baseball_UNIvUWMilwaukee_discII_2008,2008,2008,2008,Single year,2008,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+13,1,Baseball_UNIvUWMilwaukee_discI_2008,2008,2008,2008,Single year,2008,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+14,1,Baseball_Headshots_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+15,1,Baseball_ActionShots_2007,2007,2007,2007,Single year,2007,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+16,1,Baseball_Headshots_2007,2007,2007,2007,Single year,2007,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+17,1,Baseball_ActionShots_II_2007,2007,2007,2007,Single year,2007,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+18,1,Baseball_UNIvIowaCentral_Scrimmage_2007,2007,2007,2007,Single year,2007,Baseball,Partial,0,1,0,0,,Corrupted,2026-08-27,20260827
+19,1,Baseballl_UNIvCreighton_Seniors_2006-2007,2006-2007,2006,2007,Year range,2006-2007,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+20,1,Baseballl_UNIvCreighton_ActionShots_2006,2006,2006,2006,Single year,2006,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+21,1,Baseball_UNI_Srimmage_ActionShots_2006,2006,2006,2006,Single year,2006,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+22,1,Baseball_ActionShots_2006,2006,2006,2006,Single year,2006,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+23,1,Baseball_Headshots_2005-2006,2005-2006,2005,2006,Year range,2005-2006,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+24,1,Baseball_ActionShots_2005,2005,2005,2005,Single year,2005,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+25,1,Baseball_Headshots_2004-2005,2004-2005,2004,2005,Year range,2004-2005,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+26,1,Baseball_ActionShots_pitches1_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+27,1,Baseball_ActionShots_pitches2_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+28,1,Baseball_ActionShots_NOSU_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+29,1,Baseball_ActionShots_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+30,1,Baseball_UNIvNOSU_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+31,1,Baseball_UNIvSIU_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+32,1,Baseball_UNIvSouthern_Illinois_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+33,1,Baseball_UNIvRockhurst_4_18_2004,2004,2004,2004,Single year,2004,Baseball,Partial,0,1,0,0,,Corrupted. Just 1 img copied,2026-08-27,20260827
+34,1,Baseball_ActionShots_practice_game_1_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-08-27,20260827
+35,1,Baseball_ActionShots_pics_misc_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+36,1,Baseball_ActionShots_practice_game_2_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+37,1,Baseball_UNIvCreighton_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+38,1,Baseball_UNIvRockhurst_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+39,1,Baseball_Headshots_bw_color_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+40,1,Baseball_Scrimmage_2003_UNIvMinnesota_2004,2003-2004,2003,2004,Year range,2003-2004,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+41,1,Baseball_Headshots_retakes_2002_2003,2002-2003,2002,2003,Year range,2002-2003,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+42,1,Baseball_Headshots_mugs_2002_2003,2002-2003,2002,2003,Year range,2002-2003,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+43,1,Baseball_UNIvIndianaSt_2003,2003,2003,2003,Single year,2003,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+44,1,Baseball_UNIvWIU_2003,2003,2003,2003,Single year,2003,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+45,1,Baseball_UNIvWisconsin_2003,2003,2003,2003,Single year,2003,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+46,1,Baseball_Scrimmage_2003,2003,2003,2003,Single year,2003,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+47,1,Baseball_UNIvMinnesota_2003,2003,2003,2003,Single year,2003,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+48,1,Baseball_Photos_for_Poster_2003,2003,2003,2003,Single year,2003,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+49,1,Baseball_Poster_2003,2003,2003,2003,Single year,2003,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+50,1,Baseball_Headshots_2001_2002,2001-2002,2001,2002,Year range,2001-2002,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+51,1,Baseball_Scrimmage_2002,2002,2002,2002,Single year,2002,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+52,1,Baseball_Scrimmage_2_2002,2002,2002,2002,Single year,2002,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+53,1,Baseball_UNIvMilwaukee_SMS_Grandview_Iowa_2002,2002,2002,2002,Single year,2002,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+54,1,Baseball_UNIvSIU_2002,2002,2002,2002,Single year,2002,Baseball,Success,1,0,0,0,,,2026-09-01,20260901
+55,1,Baseball_Team_picture_2001,2001,2001,2001,Single year,2001,Baseball,Failed,0,0,1,0,,Corrupted. 0 imgs copied,2026-09-01,20260901
+56,1,Baseball_UNIvRockhurst_Wichita_2001,2001,2001,2001,Single year,2001,Baseball,Partial,0,1,0,0,,Corrupted,2026-09-01,20260901
+57,2,Men's Basketball_CreightonvMissouriSt_2011,2011,2011,2011,Single year,2011,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+58,2,Men's Basketball_UNIvIllinoisSt_MVC_2009,2009,2009,2009,Single year,2009,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+59,2,Men's Basketball_UNIvIllinoisSt_HCC_2009,2009,2009,2009,Single year,2009,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+60,2,Men's Basketball_UNIvBradley_2009,2009,2009,2009,Single year,2009,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+61,2,Men's Basketball_UNIvPurdue_2009,2009,2009,2009,Single year,2009,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+62,2,Men's Women's_2008_2009,2008-2009,2008,2009,Year range,2008-2009,Unclassified,Success,1,0,0,0,,,2026-09-03,20260903
+63,2,Men's Basketball_UNIvWichitaSt_JS_2008,2008,2008,2008,Single year,2008,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+64,2,Men's Basketball_UNIvWichitaSt_WJ_2008,2008,2008,2008,Single year,2008,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+65,2,Men's Basketball_UNIvISU_2008,2008,2008,2008,Single year,2008,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+66,2,Men's Basketball_UNIvCreighton_2008,2008,2008,2008,Single year,2008,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+67,2,Men's Basketball_UNIvDrake_2008,2008,2008,2008,Single year,2008,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+68,2,Men's Basketball_UNIvUIC_2008,2008,2008,2008,Single year,2008,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+69,2,Men's Basketball_UNIvIndianaSt_2008,2008,2008,2008,Single year,2008,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+70,2,Men's Basketball_UNIvCreighton_2007,2007,2007,2007,Single year,2007,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+71,2,Men's Basketball_UNIvSIU_2007,2007,2007,2007,Single year,2007,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+72,2,Men's Basketball_UNIvWichitaSt_2007,2007,2007,2007,Single year,2007,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+73,2,Men's Basketball_UNIvUMASS_JC_2007,2007,2007,2007,Single year,2007,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+74,2,Men's Basketball_UNIvUMASS_WC_2007,2007,2007,2007,Single year,2007,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+75,2,Men's Basketball_UNIvIowa_JS_2007,2007,2007,2007,Single year,2007,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+76,2,Men's Basketball_UNIvIowa_RM_2007,2007,2007,2007,Single year,2007,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+77,2,Men's Basketball_Winter_7_UNI_games_2006_2007,2006-2007,2006,2007,Year range,2006-2007,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+78,2,Men's Basketball_USAvUNI_Practice_2007,2007,2007,2007,Single year,2007,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+79,2,Men's Basketball_Coaches_Family_2007,2007,2007,2007,Single year,2007,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+80,2,Men's Basketball_UNIvBucknill_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+81,2,Men's Basketball_UNIvBradley_MR_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+82,2,Men's Basketball_UNIvBradley_JG_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+83,2,Men's Basketball_UNIvMissauriSt_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+84,2,Men's Basketball_UNIvBradley_KA_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+85,2,Men's Basketball_HawkeyeCC_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+86,2,Men's Basketball_UNIvBradley_NC_CJ_2006,2006,2006,2006,Single year,2006,Men's Basketball,Failed,0,0,1,0,,"Damaged disc, cannot be read",2026-09-03,20260903
+87,2,Men's Basketball_UNIvWartburg_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+88,2,Men's Basketball_UNIvIllinoisSt_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-03,20260903
+89,2,Men's Basketball_UNIvIllinoisSt_Creighton_2006,2006,2006,2006,Single year,2006,Men's Basketball,Failed,0,0,1,0,,Corrupted (long time processing),2026-09-03,20260903
+90,2,Men's Basketball_UNIvIowa_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+91,2,Men's Basketball_Coach_Ben_Jacobsen_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+92,2,Men's Basketball_UNIvISU_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+93,2,Men's Basketball_UNIvUW-Milwaukee_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+94,2,Men's Basketball_UNIvUMKC_2006,2006,2006,2006,Single year,2006,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+95,2,Men's Basketball_UNIvWester_Carolina_SM_2005,2005,2005,2005,Single year,2005,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+96,2,Men's Basketball_UNIvWester_Carolina_DN_2005,2005,2005,2005,Single year,2005,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+97,2,Men's Basketball_UINvUISU_2005,2005,2005,2005,Single year,2005,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+98,2,Men's Basketball_UNIvIowa_2005,2005,2005,2005,Single year,2005,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+99,2,Men's Basketball_UNIvFlorida_AM_2005,2005,2005,2005,Single year,2005,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+100,2,Men's Basketball_UNIvISU_2005,2005,2005,2005,Single year,2005,Men's Basketball,Failed,0,0,1,0,,Corrupted. 2 hours loading and it didn't stop,2026-09-08,20260908
+101,2,Men's Basketball_UNIvUMKC_2005,2005,2005,2005,Single year,2005,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+102,2,Men's Basketball_Miscellaneaus_2005,2005,2005,2005,Single year,2005,Men's Basketball,Success,1,0,0,0,,,2026-09-08,20260908
+103,2,Men's Basketball_Coaches_2005,2005,2005,2005,Single year,2005,Men's Basketball,Failed,0,0,1,0,,Corrupted. 1 hour loading and it didn't stop,2026-09-08,20260908
+104,2,Men's Basketball_UNIvEvansville_2005,2005,2005,2005,Single year,2005,Men's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+105,2,Men's Basketball_UNIvFlorida_CJ_2005,2005,2005,2005,Single year,2005,Men's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+106,2,Men's Basketball_UNIvUMKC_aa_dn_2005,2005,2005,2005,Single year,2005,Men's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+107,2,Men's Basketball_Panther_Pals_@_Sacred_Heart_2004,2004,2004,2004,Single year,2004,Men's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+108,2,Men's Basketball_UNIvSIU_2004,2004,2004,2004,Single year,2004,Men's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+109,2,Men's Basketball_UNIvCreighton_Drake_IndianaSt_2004,2004,2004,2004,Single year,2004,Men's Basketball,Failed,0,0,1,0,,Corrupted. 1 hour loading and it didn't stop,2026-09-10,20260910
+110,2,Men's Basketball_media_guide_pictures_2003_2004,2003-2004,2003,2004,Year range,2003-2004,Men's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+111,2,Men's Basketball_Headshots_2003_2004,2003-2004,2003,2004,Year range,2003-2004,Men's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+112,3,Men&Women_Cross_Country_2007,2007,2007,2007,Single year,2007,Cross Country,Success,1,0,0,0,,,2026-09-10,20260910
+113,3,MVC_Cross_Country_Championship_Program_2007,2007,2007,2007,Single year,2007,Cross Country,Success,1,0,0,0,,,2026-09-10,20260910
+114,3,Men&Women_Cross_Country_2006,2006,2006,2006,Single year,2006,Cross Country,Success,1,0,0,0,,,2026-09-10,20260910
+115,3,Men&Women_Cross_Country_MT_2004,2004,2004,2004,Single year,2004,Cross Country,Success,1,0,0,0,,,2026-09-10,20260910
+116,3,Men&Women_Cross_Country_MR_2004,2004,2004,2004,Single year,2004,Cross Country,Success,1,0,0,0,,,2026-09-10,20260910
+117,3,Men&Women_Cross_Country_Logo_2003,2003,2003,2003,Single year,2003,Cross Country,Success,1,0,0,0,,,2026-09-10,20260910
+118,3,Men&Women_Cross_Country_Minnesota_2003,2003,2003,2003,Single year,2003,Cross Country,Success,1,0,0,0,,,2026-09-10,20260910
+119,3,Men&Women_Cross_Country_headshots_2003,2003,2003,2003,Single year,2003,Cross Country,Success,1,0,0,0,,,2026-09-10,20260910
+120,3,Men&Women_Cross_Country_PreNationals_2003,2003,2003,2003,Single year,2003,Cross Country,Success,1,0,0,0,,,2026-09-10,20260910
+121,3,Men&Women_Cross_Country_PreNationals_2_2003,2003,2003,2003,Single year,2003,Cross Country,Success,1,0,0,0,,,2026-10-01,20261001
+122,3,Women's Basketball_UNIvWichitaSt_2011,2011,2011,2011,Single year,2011,Women's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+123,3,Men&Women_Cross_Country_2003,2003,2003,2003,Single year,2003,Cross Country,Success,1,0,0,0,,,2026-09-10,20260910
+124,3,Women's Basketball_UNIvIndianaSt_2011,2011,2011,2011,Single year,2011,Women's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+125,3,Women's Basketball_UNIvMissouriSt_2011,2011,2011,2011,Single year,2011,Women's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+126,3,Women's Basketball_UNIvBredley_2011,2011,2011,2011,Single year,2011,Women's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+127,3,Women's Basketball_UNIvMissouriSt_2ndhalf_2011,2011,2011,2011,Single year,2011,Women's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+128,3,Women's Basketball_UNIvBredley_1sthalf_2011,2011,2011,2011,Single year,2011,Women's Basketball,Success,1,0,0,0,,,2026-09-10,20260910
+129,3,Women's Basketball_UNIvBradley_1_2010,2010,2010,2010,Single year,2010,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+130,3,Women's Basketball_UNIvCreighton_2010,2010,2010,2010,Single year,2010,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+131,3,Women's Basketball_Serimmage_UNIvULM_2010,2010,2010,2010,Single year,2010,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+132,3,Women's Basketball_UNIvIllinoisSt_1_2010,2010,2010,2010,Single year,2010,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+133,3,Women's Basketball_UNIvBradley_2_2010,2010,2010,2010,Single year,2010,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+134,3,Women's Basketball_UNIvIllinoisSt_2_2010,2010,2010,2010,Single year,2010,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+135,3,Women's Basketball_UNIvSIU_2009,2009,2009,2009,Single year,2009,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+136,3,Women's Basketball_Headshots_GroupShots_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+137,3,Women's Basketball_UNIvEvansville_2008,2008,2008,2008,Single year,2008,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+138,3,Women's Basketball_Banquet_Pictures_2008,2008,2008,2008,Single year,2008,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+139,3,Women's Basketball_UNIvWichitaSt_2008,2008,2008,2008,Single year,2008,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+140,3,Women's Basketball_UNIvIllinoisSt_2008,2008,2008,2008,Single year,2008,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+141,3,Women's Basketball_7_UNI_matches_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Women's Basketball,Partial,0,1,0,0,318,318 files corrupted,2026-10-01,20261001
+142,3,Women's Basketball_UNIvIllinoisSt_2007,2007,2007,2007,Single year,2007,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+143,3,Women's Basketball_UNIvMinnesota_2007,2007,2007,2007,Single year,2007,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+144,3,Women's Basketball_UNIvEvansville_2007,2007,2007,2007,Single year,2007,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+145,3,Women's Basketball_3_UNI_matches_2006_2007,2006-2007,2006,2007,Year range,2006-2007,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+146,3,Women's Basketball_UNIvMaryland_WhichitaSt_2007,2007,2007,2007,Single year,2007,Women's Basketball,Success,1,0,0,0,,,2026-09-15,20260915
+147,3,Women's Basketball_UNIvILS_MSU_2006,2006,2006,2006,Single year,2006,Women's Basketball,Partial,0,1,0,0,235,235 files corrupted,2026-09-29,20260929
+148,3,Women's Basketball_UNIvEvansville_2006,2006,2006,2006,Single year,2006,Women's Basketball,Failed,0,0,1,0,,Corrupted. 0 files copied,2026-09-17,20260917
+149,3,Women's Basketball_UNIvMaryland_2006,2006,2006,2006,Single year,2006,Women's Basketball,Partial,0,1,0,0,14,14 files corrupted,2026-09-29,20260929
+150,3,Women's Basketball_UNIvSIU_2006,2006,2006,2006,Single year,2006,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+151,3,Women's Basketball_UNIvIPFW_2006,2006,2006,2006,Single year,2006,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+152,3,Women's Basketball_Logos_and_Photos_2005-2006,2005-2006,2005,2006,Year range,2005-2006,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+153,3,Women's Basketball_MVC_Banquet_2005,2005,2005,2005,Single year,2005,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+154,3,Women's Basketball_IllinoisStvIndianaSt_2005,2005,2005,2005,Single year,2005,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+155,3,Women's Basketball_UNIvBradley_2004,2004,2004,2004,Single year,2004,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+156,3,Women's Basketball_4_UNI_matches_2004,2004,2004,2004,Single year,2004,Women's Basketball,Partial,0,1,0,0,,Corrupted. 1 hour loading and it didn't stop,2026-09-17,20260917
+157,3,Women's Basketball_UNIvDrake_1_2004,2004,2004,2004,Single year,2004,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+158,3,Women's Basketball_UNIvCreighton_2004,2004,2004,2004,Single year,2004,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+159,3,Women's Basketball_UNIvDrake_2_2004,2004,2004,2004,Single year,2004,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+160,3,Women's Basketball_UNIvIowa_Wyoming_2003-2004,2003-2004,2003,2004,Year range,2003-2004,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+161,3,Women's Basketball_Program_2003-2004,2003-2004,2003,2004,Year range,2003-2004,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+162,3,Women's Basketball_3_UNI_matches_2003,2003,2003,2003,Single year,2003,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+163,3,Women's Basketball_UNIvWyoming_2003,2003,2003,2003,Single year,2003,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+164,3,Women's Basketball_UNIvIowa_2003,2003,2003,2003,Single year,2003,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+165,3,Women's Basketball_UNIvDrake_SMS_2003,2003,2003,2003,Single year,2003,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+166,3,Women's Basketball_Team_Traveling_2002,2002,2002,2002,Single year,2002,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+167,3,Women's Basketball_UNIvDrake_WSU_2002,2002,2002,2002,Single year,2002,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+168,3,Woman's Basketball_Exhibition_2001-2002,2001-2002,2001,2002,Year range,2001-2002,Women's Basketball,Success,1,0,0,0,,,2026-09-17,20260917
+169,4,Softball_Poster_Images_2003,2003,2003,2003,Single year,2003,Softball,Partial,0,1,0,0,1,1 file corrupted,2026-09-29,20260929
+170,4,Softball_UNIvSoutheastern_2003,2003,2003,2003,Single year,2003,Softball,Success,1,0,0,0,,,2026-09-22,20260922
+171,4,Softball_all_pics_2002-2004,2002-2004,2002,2004,Year range,2002-2004,Softball,Success,1,0,0,0,,,2026-09-24,20260924
+172,4,Solfball_UNIvEvansville_ISU_2002,2002,2002,2002,Single year,2002,Softball,Success,1,0,0,0,,,2026-09-24,20260924
+173,4,Softball_UNI_2002,2002,2002,2002,Single year,2002,Softball,Success,1,0,0,0,,,2026-09-24,20260924
+174,4,Softball_Goalie_Poster_Picture_2001,2001,2001,2001,Single year,2001,Softball,Success,1,0,0,0,,,2026-09-24,20260924
+175,4,Women's soccer_2008,2008,2008,2008,Single year,2008,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+176,4,Women's Soccer_Faux_Action_2008,2008,2008,2008,Single year,2008,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+177,4,Women's Soccer_UNIvMinnesotaSt_NOSU_2004,2004,2004,2004,Single year,2004,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+178,4,Women's soccer_2001-2002,2001-2002,2001,2002,Year range,2001-2002,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+179,4,Women's soccer_2004,2004,2004,2004,Single year,2004,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+180,4,Women's Soccer_Mugs_2004,2004,2004,2004,Single year,2004,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+181,4,Soccer_Headshots_TeamShot_ActionShots_2003-2004,2003-2004,2003,2004,Year range,2003-2004,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+182,4,Women's Soccer_Faux_Action_2003,2003,2003,2003,Single year,2003,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+183,4,Women's Soccer_UNIvEvansville_2003,2003,2003,2003,Single year,2003,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+184,4,Women's Soccer_UNIvEvansville_Creighton_2003,2003,2003,2003,Single year,2003,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+185,4,Women's Soccer_Mugs_2003,2003,2003,2003,Single year,2003,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+186,4,Women's Soccer_UNIvMilwaukee_Golf_2002,2002,2002,2002,Single year,2002,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+187,4,Women's soccer_2002,2002,2002,2002,Single year,2002,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+188,4,Women's Soccer_AJ-Goalie_2002,2002,2002,2002,Single year,2002,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+189,4,Women's Soccer UNIvMilwaukee_2002,2002,2002,2002,Single year,2002,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+190,4,Women's Soccer_Miscellaneaus_2001,2001,2001,2001,Single year,2001,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+191,4,Women's Soccer_3_UNI_matches_2001,2001,2001,2001,Single year,2001,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+192,4,Women's Soccer_3_UNI_matches_II_2001,2001,2001,2001,Single year,2001,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+193,4,Women's Soccer_3_UNI_matches_III_2001,2001,2001,2001,Single year,2001,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+194,4,Women's Soccer_Media_Guide_2001,2001,2001,2001,Single year,2001,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+195,4,Women's Golf_2010,2010,2010,2010,Single year,2010,Golf,Success,1,0,0,0,,,2026-09-24,20260924
+196,4,Women's Soccer_2000-2002,2000-2002,2000,2002,Year range,2000-2002,Women's Soccer,Success,1,0,0,0,,,2026-09-24,20260924
+197,4,Men's Golf_2010,2010,2010,2010,Single year,2010,Golf,Success,1,0,0,0,,,2026-09-24,20260924
+198,4,Men's Golf_II_2010,2010,2010,2010,Single year,2010,Golf,Success,1,0,0,0,,,2026-09-24,20260924
+199,4,Golf_video_2010,2010,2010,2010,Single year,2010,Golf,Success,1,0,0,0,,,2026-09-24,20260924
+200,4,Men's Golf_Championship_2007,2007,2007,2007,Single year,2007,Golf,Success,1,0,0,0,,,2026-09-24,20260924
+201,4,Golf_Course_photos_taken_from_above_2003,2003,2003,2003,Single year,2003,Golf,Success,1,0,0,0,,,2026-09-24,20260924
+202,4,Men_Women_Golf_Headshots_2003,2003,2003,2003,Single year,2003,Golf,Success,1,0,0,0,,,2026-09-24,20260924
+203,4,Football_Headshots_2011,2011,2011,2011,Single year,2011,Football,Success,1,0,0,0,,,2026-09-24,20260924
+204,4,Football_Power_of_Pink_2010,2010,2010,2010,Single year,2010,Football,Success,1,0,0,0,,,2026-09-24,20260924
+205,4,Football_Highlight_Video_2010,2010,2010,2010,Single year,2010,Football,Success,1,0,0,0,,,2026-09-24,20260924
+206,4,Football_UNIvMissouriSt_2010,2010,2010,2010,Single year,2010,Football,Success,1,0,0,0,,,2026-09-24,20260924
+207,4,Football_UNIvNOSU_2010,2010,2010,2010,Single year,2010,Football,Success,1,0,0,0,,,2026-09-24,20260924
+208,4,Football_UNIvIllinoisSt_2010,2010,2010,2010,Single year,2010,Football,Success,1,0,0,0,,,2026-09-24,20260924
+209,4,Football_UNIvSFAustin_2010,2010,2010,2010,Single year,2010,Football,Success,1,0,0,0,,,2026-09-24,20260924
+210,4,Football_UNIvISU_2010,2010,2010,2010,Single year,2010,Football,Success,1,0,0,0,,,2026-09-24,20260924
+211,4,Football_Headshots_2008,2008,2008,2008,Single year,2008,Football,Success,1,0,0,0,,,2026-09-24,20260924
+212,4,Football_2008_UNIvWIllinois_2008,2008,2008,2008,Single year,2008,Football,Success,1,0,0,0,,,2026-09-24,20260924
+213,4,Football_Headshots_2007,2007,2007,2007,Single year,2007,Football,Success,1,0,0,0,,,2026-09-24,20260924
+214,4,Football_Coaches_Staff_2003-2004,2003-2004,2003,2004,Year range,2003-2004,Football,Success,1,0,0,0,,,2026-09-24,20260924
+215,4,Football_Program_Cover_Collected_2003,2003,2003,2003,Single year,2003,Football,Success,1,0,0,0,,,2026-09-29,20260929
+216,4,Football_Headshots_2003,2003,2003,2003,Single year,2003,Football,Success,1,0,0,0,,,2026-09-29,20260929
+217,4,Football_Photos_for_Media_Guide_2002,2002,2002,2002,Single year,2002,Football,Success,1,0,0,0,,,2026-09-29,20260929
+218,4,Football_Headshots_2002,2002,2002,2002,Single year,2002,Football,Success,1,0,0,0,,,2026-09-29,20260929
+219,4,Football_Serimmage_Action_Shots_2001,2001,2001,2001,Single year,2001,Football,Success,1,0,0,0,,,2026-09-29,20260929
+220,4,Dance_Swimming_Golf_2001,2001,2001,2001,Single year,2001,Swimming,Success,1,0,0,0,,,2026-09-29,20260929
+221,4,Men&Women's_Cross_Country_2008,2008,2008,2008,Single year,2008,Cross Country,Success,1,0,0,0,,,2026-09-29,20260929
+222,4,Women's_Cross_Country_2008,2008,2008,2008,Single year,2008,Cross Country,Success,1,0,0,0,,,2026-09-29,20260929
+223,4,Men's_Cross_Crountry_2008,2008,2008,2008,Single year,2008,Cross Country,Success,1,0,0,0,,,2026-09-29,20260929
+224,4,Women's_Cross_Country_2_2008,2008,2008,2008,Single year,2008,Cross Country,Success,1,0,0,0,,,2026-09-29,20260929
+225,5,Women&Men's_MVC_Indoor_Champs_Program_2008,2008,2008,2008,Single year,2008,Multi-sport / General,Success,1,0,0,0,,,2026-10-01,20261001
+226,5,Men's_Track&Field_NCAA_Championship_2008,2008,2008,2008,Single year,2008,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+227,5,Men&Women_Track&Field_NCAA_Championship_2008,2008,2008,2008,Single year,2008,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+228,5,Men's_Track@Drake_Relay_Action_Shots_2008,2008,2008,2008,Single year,2008,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+229,5,Men&Women's_Track&Field_2006-2007,2006-2007,2006,2007,Year range,2006-2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+230,5,Women_Track&Field_Crystal_Hanson_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+231,5,Men&Women_Track_Drake_Relays_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+232,5,Men&Women_Track_Indoor_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+233,5,Men&Women_Track_Indoor_Dome_Invite_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+234,5,Men&Women's_Track&Field_UNI@Drake_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+235,5,Men&Women's_Track&Field_UNI@Drake_Relays_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+236,5,Women&Men's_Track&Field_Messersmith_Dedication_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+237,5,Women&Men's_Track&Field_Headshots_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+238,5,Women&Men_Track&Field_Coaches_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+239,5,Women&Men's_Track&Field_Indoor_Championships_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+240,5,Men's_Track&Field_Anderson+Williams_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+241,5,Women&Men_Track&Field_Group_Photos_2007,2007,2007,2007,Single year,2007,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+242,5,Men&Women_Track&Field_Headshots_2003-2004,2003-2004,2003,2004,Year range,2003-2004,Track & Field,Success,1,0,0,0,,,2026-10-01,20261001
+243,5,Men&Women_Track&Field_Indoor_2004,2004,2004,2004,Single year,2004,Track & Field,Failed,0,0,1,0,,Corrupted. Cannot be read,2026-10-01,20261001
+244,5,Men&Women_Track&Field_Indoor_Panther_2004,2004,2004,2004,Single year,2004,Track & Field,Failed,0,0,1,0,,Corrupted. Cannot be read,2026-10-01,20261001
+245,5,Men&Women_Track&Field_Outdoor_2004,2004,2004,2004,Single year,2004,Track & Field,Failed,0,0,1,0,,Corrupted. Cannot be read,2026-10-06,20261006
+246,5,Men&Women_Track&Field_2002-2003,2002-2003,2002,2003,Year range,2002-2003,Track & Field,Success,1,0,0,0,,,2026-10-06,20261006
+247,5,Men&Women_Track&Field_2003,2003,2003,2003,Single year,2003,Track & Field,Success,1,0,0,0,,,2026-10-06,20261006
+248,5,Women&Men_Track&Field_5.3.2003,2003,2003,2003,Single year,2003,Track & Field,Success,1,0,0,0,,,2026-10-06,20261006
+249,5,Men&Women_Track&Field_Indoor_2003,2003,2003,2003,Single year,2003,Track & Field,Success,1,0,0,0,,,2026-10-06,20261006
+250,5,Men&Women_Track&Field_Miscellaneous_Campus_2002,2002,2002,2002,Single year,2002,Track & Field,Success,1,0,0,0,,,2026-10-06,20261006
+251,5,Men&Women_Track&Field_Indoor_2002,2002,2002,2002,Single year,2002,Track & Field,Partial,0,1,0,0,1,1 file corrupted,2026-10-06,20261006
+252,5,Men&Women_Track&Field_Indoor&Outdoor_2002,2002,2002,2002,Single year,2002,Track & Field,Success,1,0,0,0,,,2026-10-06,20261006
+253,5,Men&Women_Track&Field_Outdoor_2002,2002,2002,2002,Single year,2002,Track & Field,Success,1,0,0,0,,,2026-10-08,20261008
+254,5,Men&Women_Track_2001-2003,2001-2003,2001,2003,Year range,2001-2003,Track & Field,Success,1,0,0,0,,,2026-10-08,20261008
+255,5,Women's_Tennis_Outdoor_Shots_2005,2005,2005,2005,Single year,2005,Tennis,Success,1,0,0,0,,,2026-10-08,20261008
+256,5,Women's_Tennis_Team_Outing_2004,2004,2004,2004,Single year,2004,Tennis,Success,1,0,0,0,,,2026-10-08,20261008
+257,5,Women's_Tennis_Seniors_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Tennis,Success,1,0,0,0,,,2026-10-08,20261008
+258,5,Women's_Tennis_Championship_2005,2005,2005,2005,Single year,2005,Tennis,Success,1,0,0,0,,,2026-10-08,20261008
+259,5,Women's_Tennis_ActionShots_HeadShots_TeamShots_2003,2003,2003,2003,Single year,2003,Tennis,Success,1,0,0,0,,,2026-10-08,20261008
+260,5,Women's_Tennis_Championship_Peoria_2005,2005,2005,2005,Single year,2005,Tennis,Success,1,0,0,0,,,2026-10-08,20261008
+261,5,Women's_Tennis_Poster_Collection_2003,2003,2003,2003,Single year,2003,Tennis,Success,1,0,0,0,,,2026-10-08,20261008
+262,5,Women's_Tennis_Headshots_2003,2003,2003,2003,Single year,2003,Tennis,Success,1,0,0,0,,,2026-10-08,20261008
+263,5,Women's_Tennis_Media_Guide_Photos_2003,2003,2003,2003,Single year,2003,Tennis,Success,1,0,0,0,,,2026-10-08,20261008
+264,5,Women_Swimming_1.16.2010,2010,2010,2010,Single year,2010,Swimming,Success,1,0,0,0,,,2026-10-08,20261008
+265,5,Women_SwimTeam_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Swimming,Success,1,0,0,0,,,2026-10-08,20261008
+266,5,Women's_Swimming_ActionShots_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Swimming,Partial,0,1,0,0,8,8 files corrupted,2026-10-08,20261008
+267,5,Women_Swim_10.06.2007,2007,2007,2007,Single year,2007,Swimming,Success,1,0,0,0,,,2026-10-08,20261008
+268,5,Women_Swim_Faux_Action_2007,2007,2007,2007,Single year,2007,Swimming,Success,1,0,0,0,,,2026-10-08,20261008
+269,5,Women's_Swimming_ActionShots_2006,2006,2006,2006,Single year,2006,Swimming,Success,1,0,0,0,,,2026-10-08,20261008
+270,5,Women's_Swimming_HeadShots_GroupShots_2003,2003,2003,2003,Single year,2003,Swimming,Partial,0,1,0,0,5,5 files corrupted,2026-10-13,20261013
+271,5,Softball_Camp_Flier_2009,2009,2009,2009,Single year,2009,Softball,Success,1,0,0,0,,,2026-10-13,20261013
+272,5,Men&Women_Swimming_ActionShots_2001,2001,2001,2001,Single year,2001,Swimming,Success,1,0,0,0,,,2026-10-13,20261013
+273,5,Softball_HeadShots_TeamShots_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Softball,Success,1,0,0,0,,,2026-10-13,20261013
+274,5,Softball_UNIvWichitaSt_ActionSt_2007,2007,2007,2007,Single year,2007,Softball,Success,1,0,0,0,,,2026-10-13,20261013
+275,5,Softball_Media_Guide_Photos_2005,2005,2005,2005,Single year,2005,Softball,Success,1,0,0,0,,,2026-10-13,20261013
+276,5,Softball_Poster_2004,2004,2004,2004,Single year,2004,Softball,Success,1,0,0,0,,,2026-10-13,20261013
+277,5,Softball_ActionShots_2003-2004,2003-2004,2003,2004,Year range,2003-2004,Softball,Failed,0,0,1,0,,Corrupted,2026-10-13,20261013
+278,5,Softball_HeadShots_2004,2004,2004,2004,Single year,2004,Softball,Partial,0,1,0,0,1,1 file corrupted,2026-10-13,20261013
+279,5,Softball_Media_Guide_Photos_2004,2004,2004,2004,Single year,2004,Softball,Success,1,0,0,0,,,2026-10-13,20261013
+280,5,Softball_Juniors&Seniors_ActionShots_VideoClips_2004,2004,2004,2004,Single year,2004,Softball,Failed,0,0,1,0,,Corrupted,2026-10-13,20261013
+281,5,Softball_Poster_2_2004,2004,2004,2004,Single year,2004,Softball,Success,1,0,0,0,,,2026-10-13,20261013
+282,6,Volleyball_UNIvCreighton_ActionShots_11.20.2009,2009,2009,2009,Single year,2009,Volleyball,Success,1,0,0,0,,,2026-10-13,20261013
+283,6,Volleyball_UNIvSIU_ActionShots_10.04.2009,2009,2009,2009,Single year,2009,Volleyball,Success,1,0,0,0,,,2026-10-13,20261013
+284,6,Volleyball_UNIvWichitaSt_ActionShots_2009,2009,2009,2009,Single year,2009,Volleyball,Success,1,0,0,0,,,2026-10-13,20261013
+285,6,Volleyball_UNIvStLouis_Action_Pictures_09.30.2008,2008,2008,2008,Single year,2008,Volleyball,Success,1,0,0,0,,,2026-10-13,20261013
+286,6,Volleyball_UNIvIndianaSt_ActionShots_2008,2008,2008,2008,Single year,2008,Volleyball,Success,1,0,0,0,,,2026-10-13,20261013
+287,6,Volleyball_Mugs&Groups_Headshots_2008,2008,2008,2008,Single year,2008,Volleyball,Success,1,0,0,0,,,2026-10-13,20261013
+288,6,Volleyball_UNIvCreighton_ActionPictures_09.20.2008,2008,2008,2008,Single year,2008,Volleyball,Success,1,0,0,0,,,2026-10-13,20261013
+289,6,Volleyball_UNIvIndianaSt_ActionShots_AJ_2008,2008,2008,2008,Single year,2008,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+290,6,Volleyball_UNIvIllinoisSt_ActionShots_2008,2008,2008,2008,Single year,2008,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+291,6,Volleyball_Media_Guide_2008,2008,2008,2008,Single year,2008,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+292,6,Volleyball_UNIvBradley_ActionShots_2008,2008,2008,2008,Single year,2008,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+293,6,Volleyball_UNIvEvansville_ActionShots_2008,2008,2008,2008,Single year,2008,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+294,6,Volleyball_UNIvDrake_ActionPictures_09.19.2008,2008,2008,2008,Single year,2008,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+295,6,Volleyball_Soccer_HeadShots_2007,2007,2007,2007,Single year,2007,Women's Soccer,Success,1,0,0,0,,,2026-10-15,20261015
+296,6,Volleyball_UNIvBradley_ActionShots_2007,2007,2007,2007,Single year,2007,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+297,6,Volleyball_Championship_UNIvIllinoisSt_Video_2007,2007,2007,2007,Single year,2007,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+298,6,Volleyball_UNIvIllinoisSt_Creighton_ActionShots_2007,2007,2007,2007,Single year,2007,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+299,6,Volleyball_UNIvISU_ActionShots_2007,2007,2007,2007,Single year,2007,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+300,6,Volleyball_UNIvISU_ActionShots_II_2007,2007,2007,2007,Single year,2007,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+301,6,Volleyball_UNIvISU_ActionShots_III_2007,2007,2007,2007,Single year,2007,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+302,6,Volleyball_UNIvWichitaSt_ActionShots_2007,2007,2007,2007,Single year,2007,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+303,6,Volleyball_UNIvWisconsin_ActionShots_2007,2007,2007,2007,Single year,2007,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+304,6,Volleyball_UNIvMissouriSt_Championship_2006,2007,2007,2007,Single year,2007,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+305,6,Volleyball_UNIvIllinoisSt_ActionShots_2006,2006,2006,2006,Single year,2006,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+306,6,Volleyball_UNIvEvansville_ActionShots_2006,2006,2006,2006,Single year,2006,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+307,6,Volleyball_UNIvBradley_ActionShots_2006,2006,2006,2006,Single year,2006,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+308,6,Volleyball_UNIvDrake_ActionShots_2006,2006,2006,2006,Single year,2006,Volleyball,Success,1,0,0,0,,,2026-10-15,20261015
+309,6,Volleyball_UNIvIndianaSt_ActionShots_2006,2006,2006,2006,Single year,2006,Volleyball,Partial,0,1,0,0,1,1 file corrupted,2026-10-15,20261015
+310,6,Volleyball_UNIvCreighton_Drake_2005,2005,2005,2005,Single year,2005,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+311,6,Volleyball_banquet_MissouriStvLOSU_2005,2005,2005,2005,Single year,2005,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+312,6,Volleyball_MissouriStvWSU_2005,2005,2005,2005,Single year,2005,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+313,6,Volleyball_MissouriValleyConference-USA_Volleyball_2004,2004,2004,2004,Single year,2004,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+314,6,Volleyball_Headshots_TeamShot_2004,2004,2004,2004,Single year,2004,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+315,6,Volleyball_UNIvIOWA_ActionShots_2004,2004,2004,2004,Single year,2004,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+316,6,Volleyball_TeamShot_2002-2003,2002-2003,2002,2003,Year range,2002-2003,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+317,6,Volleyball_UNIvWichitaSt_ActionShots_2003,2003,2003,2003,Single year,2003,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+318,6,Volleyball_Headshots_2003,2003,2003,2003,Single year,2003,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+319,6,Volleyball_UNIvISU_IndianaSt_2003,2003,2003,2003,Single year,2003,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+320,6,Volleyball_UNIvMizzou_Milwaukee_2002,2003,2003,2003,Single year,2003,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+321,6,Volleyball_UNIvIowa_Creighton_2002,2002,2002,2002,Single year,2002,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+322,6,Volleyball_UNIvMilwaukee_Mizzou_2002,2002,2002,2002,Single year,2002,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+323,6,Volleyball_UNIvWichitaSt_Bradley_2002,2002,2002,2002,Single year,2002,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+324,6,Volleyball_Headshots_2002,2002,2002,2002,Single year,2002,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+325,6,Volleyball_UNIvISU_ActionShots_2001,2001,2001,2001,Single year,2001,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+326,6,Volleyball_UNIvEvansville_SIU_Milwaukee_Bradley_Iowa_2001,2001,2001,2001,Single year,2001,Volleyball,Success,1,0,0,0,,,2026-10-27,20261027
+327,6,Volleyball_HighlightVideo_2001,2001,2001,2001,Single year,2001,Volleyball,Success,1,0,0,0,,,2026-10-29,20261029
+328,6,Volleyball_UNIvMinnesota_IllinoisSt_2001,2001,2001,2001,Single year,2001,Volleyball,Success,1,0,0,0,,,2026-10-29,20261029
+329,6,Volleyball_Brackets_Logos_2001,2001,2001,2001,Single year,2001,Volleyball,Success,1,0,0,0,,,2026-10-29,20261029
+330,6,Volleyball_UNIvSalukis_2001,2001,2001,2001,Single year,2001,Volleyball,Success,1,0,0,0,,,2026-10-29,20261029
+331,6,Volleyball_Headshot_2001,2001,2001,2001,Single year,2001,Volleyball,Success,1,0,0,0,,,2026-10-29,20261029
+332,6,Volleyball_Women's_Basketball_ActionShots_2000,2000,2000,2000,Single year,2000,Women's Basketball,Success,1,0,0,0,,,2026-10-29,20261029
+333,6,Women's_Volleyball_Women's_Basketball_ActionShots_2000,2000,2000,2000,Single year,2000,Women's Basketball,Success,1,0,0,0,,,2026-10-29,20261029
+334,6,Women&Men_Track&Field_program_2010,2010,2010,2010,Single year,2010,Track & Field,Success,1,0,0,0,,,2026-10-29,20261029
+335,6,Men&Women_Track&Field_Indoor_Awards_ActionShots_2009,2009,2009,2009,Single year,2009,Track & Field,Success,1,0,0,0,,,2026-10-29,20261029
+336,6,Men&Women's_Track&Field_ActionShots_2008,2008,2008,2008,Single year,2008,Track & Field,Success,1,0,0,0,,,2026-10-29,20261029
+337,6,Men&Women_Track&Field_@_Drake_2008,2008,2008,2008,Single year,2008,Track & Field,Success,1,0,0,0,,,2026-10-29,20261029
+338,6,Men's_Track&Field_ActionsShots_2008,2008,2008,2008,Single year,2008,Track & Field,Success,1,0,0,0,,,2026-10-29,20261029
+339,7,Wrestling_CaseyAusten_JordanKoontz_ActionShots_2010,2010,2010,2010,Single year,2010,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+340,7,Wrestling_Mugs_Headshots_2004-2005,2004-2005,2004,2005,Year range,2004-2005,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+341,7,Wrestling_UNIvOhioSt_ActionShots_2004,2004,2004,2004,Single year,2004,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+342,7,Wrestling_Pictures_OhioSt_Program_2004,2004,2004,2004,Single year,2004,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+343,7,Wrestling_All-Star_Program_Photos_2004,2004,2004,2004,Single year,2004,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+344,7,Wrestling_Freshmen_Headshots_2004,2004,2004,2004,Single year,2004,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+345,7,Wrestling_NWCA_All-Star_Classic_ActionShots_2004,2004,2004,2004,Single year,2004,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+346,7,Wrestling_UNI_Headshots_2003-2004,2003-2004,2003,2004,Year range,2003-2004,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+347,7,Wrestling_UNIvChattanooga_Opeen_ActionShots_2003,2003,2003,2003,Single year,2003,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+348,7,Wrestling_Brian_Noble_TeamShots_2003,2003,2003,2003,Single year,2003,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+349,7,Wrestling_UNIvNIU_ActionShots_2003,2003,2003,2003,Single year,2003,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+350,7,Wrestling_UNIvNIU_NO_NorthDakotaSt_OklahomaSt_2003,2003,2003,2003,Single year,2003,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+351,7,Wrestling_Mugs_Headshots_TeamShot_2002,2002,2002,2002,Single year,2002,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+352,7,Wrestling_UNIvIowa_ActionShots_2002,2002,2002,2002,Single year,2002,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+353,7,Wrestling_Miscellaneaus_pictures_2002,2002,2002,2002,Single year,2002,Wrestling,Success,1,0,0,0,,,2026-10-29,20261029
+354,7,Wrestling_UNIvISU_ActionShots_2002,2002,2002,2002,Single year,2002,Wrestling,Success,1,0,0,0,,,2026-11-03,20261103
+355,7,Wrestling_UNIvIowa_ActionShots_12132002,2002,2002,2002,Single year,2002,Wrestling,Success,1,0,0,0,,,2026-11-03,20261103
+356,7,Wrestling_UNIvWLC_ActionShots_2002,2002,2002,2002,Single year,2002,Wrestling,Success,1,0,0,0,,,2026-11-03,20261103
+357,7,Wrestling_Images_for_Media_Guide_2001,2001,2001,2001,Single year,2001,Wrestling,Success,1,0,0,0,,,2026-11-03,20261103
+358,7,Wrestling_Photos_for_Media_Guide_2001,2001,2001,2001,Single year,2001,Wrestling,Success,1,0,0,0,,,2026-11-03,20261103
+359,7,Wrestling_Photos_for_Media_Guide_Timeline_2001,2001,2001,2001,Single year,2001,Wrestling,Success,1,0,0,0,,,2026-11-03,20261103
+360,7,Volleyball_UNIvArkansas_Bradley_2012,2012,2012,2012,Single year,2012,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+361,7,Volleyball_HighlightVideo_2012,2012,2012,2012,Single year,2012,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+362,7,Volleyball_UNIvLongBeachSt_Highlight_Video_2012,2012,2012,2012,Single year,2012,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+363,7,Volleyball_UNIvISU_Highlight_Video_2012,2012,2012,2012,Single year,2012,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+364,7,Volleyball_UNIvMSU_Highlight_Video_2012,2012,2012,2012,Single year,2012,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+365,7,Volleyball_UNIvWSU_Highlight_Video_2012,2012,2012,2012,Single year,2012,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+366,7,Volleyball_UNIvNIU_Highlight_Video_2012,2012,2012,2012,Single year,2012,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+367,7,Volleyball_UNIvDrake_Highlight_Video_2011,2011,2011,2011,Single year,2011,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+368,7,Volleyball_UNIvIndianaSt_Highlight_Video_2011,2011,2011,2011,Single year,2011,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+369,7,Volleyball_UNIvKansas_Minnesota_Highlight_Videos_2011,2011,2011,2011,Single year,2011,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+370,7,Volleyball_UNIvMarquette_Highlight_Video_2011,2011,2011,2011,Single year,2011,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+371,7,Volleyball_UNIvMSU_WSU_Highlight_Videos_2011,2011,2011,2011,Single year,2011,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+372,7,Volleyball_UNIvISU_Highlight_Video_2011,2011,2011,2011,Single year,2011,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+373,7,Volleyball_Highlight_Video_2010,2010,2010,2010,Single year,2010,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+374,7,Volleyball_Video_45seconds_2010,2010,2010,2010,Single year,2010,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+375,7,Volleyball_UNIvIllinoisSt_IndianaSt_2videos_2010,2010,2010,2010,Single year,2010,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+376,7,Volleyball_UNIvMissouri_ActionShots_2010,2010,2010,2010,Single year,2010,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+377,7,Volleyball_UNIvDrake_Video_2010,2010,2010,2010,Single year,2010,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+378,7,Volleyball_UNIvMissouri_2Highlight_Videos_2010,2010,2010,2010,Single year,2010,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+379,7,Volleyball_UNIvDrake_Highlight_Video_2010,2010,2010,2010,Single year,2010,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+380,7,Volleyball_UNIvSI_Video_Highlights_2010,2010,2010,2010,Single year,2010,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+381,7,Volleyball_UNIvBU_Video_Highlights_2010,2010,2010,2010,Single year,2010,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+382,7,Volleyball_2_videos_2010,2010,2010,2010,Single year,2010,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+383,7,Volleyball_Europe_2009,2009,2009,2009,Single year,2009,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+384,7,Volleyball_Banquet_2009,2009,2009,2009,Single year,2009,Volleyball,Success,1,0,0,0,,,2026-11-03,20261103
+385,8,Wrestling_Baseball_Media_Guides_2003,2003,2003,2003,Single year,2003,Baseball,Failed,0,0,1,0,,Disk name: unable to open files | Unable to open files,2026-11-05,20261105
+386,8,Wrestling_Brochure_2003,2003,2003,2003,Single year,2003,Wrestling,Failed,0,0,1,0,,Disk name: unable to open files | Corrupted. 1 hour loading and it didn't stop.,2026-11-05,20261105
+387,8,Wrestling_Media_Guide_Quarh_2003-2004,2003-2004,2003,2004,Year range,2003-2004,Wrestling,Failed,0,0,1,0,,Disk name: unable to open files | Unable to open files,2026-11-05,20261105
+388,8,MBball_MG_Newcomer_Template_2003,2003,2003,2003,Single year,2003,Men's Basketball,Failed,0,0,1,0,,Disk name: cannot open any files | Unable to open files,2026-11-05,20261105
+389,8,UNI_Baseball_Media_Guide,Unknown,,,No date,No date,Baseball,Failed,0,0,1,1,,Corrupted. Cannot be read,2026-11-05,20261105
+390,8,Untitled,Unknown,,,No date,No date,Unclassified,Failed,0,0,1,1,,Empty. Disk name: Empty disk,2026-11-05,20261105
+391,8,Kiley's_MG_2004,2004,2004,2004,Single year,2004,Multi-sport / General,Failed,0,0,1,0,,Disk name: cannot access files | Unable to open files,2026-11-05,20261105
+392,8,Volleyball_2000,2000,2000,2000,Single year,2000,Volleyball,Failed,0,0,1,0,,Corrupted. Cannot be read. Disk name: cannot locate files,2026-11-05,20261105
+393,8,UNIvDrake_DanNierling_ScottMussell,Unknown,,,No date,No date,Unclassified,Failed,0,0,1,1,,Corrupted. Cannot be read. Disk name: Empty disck,2026-11-05,20261105
+394,8,University_players_2008,2008,2008,2008,Single year,2008,Unclassified,Success,1,0,0,0,,Disk name: Computer cannot find images,2026-11-05,20261105
+395,8,Josh_Lehman-Men's_Basketball_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Men's Basketball,Success,1,0,0,0,,Disk name: Computer cannot find images,2026-11-05,20261105
+396,8,UNI_Dancing_Marketing_Mascot_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Dance / Cheer / Mascot,Success,1,0,0,0,,Disk name: Computer cannot find images,2026-11-05,20261105
+397,8,UNI_Dancing_Marketing_Mascot_2_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Dance / Cheer / Mascot,Success,1,0,0,0,,Disk name: Computer cannot find images,2026-11-05,20261105
+398,8,Fans_Halftime_Cheerleaders_2008,2007-2008,2007,2008,Year range,2007-2008,Dance / Cheer / Mascot,Success,1,0,0,0,,Disk name: Computer cannot find images,2026-11-05,20261105
+399,8,IllinoisSt@UNI_WBB_2011,2011,2011,2011,Single year,2011,Women's Basketball,Success,1,0,0,0,,Disk name: Computer won't allow me to acces the files,2026-11-10,20261110
+400,8,Karan Moran - Women's Basketball,2008,2008,2008,Single year,2008,Women's Basketball,Success,1,0,0,0,,Disk name: Computer can't find images,2026-11-10,20261110
+401,8,Karan Moran - Women's Basketball 2,2008,2008,2008,Single year,2008,Women's Basketball,Success,1,0,0,0,,Disk name: Computer can't find images,2026-11-10,20261110
+402,8,Women's Soccer_Volleyball_Headshots_2011,2011,2011,2011,Single year,2011,Women's Soccer,Success,1,0,0,0,,,2026-11-10,20261110
+403,8,Women's Basketball_University_of_Evansville_2009-2010,2009-2010,2009,2010,Year range,2009-2010,Women's Basketball,Success,1,0,0,0,,,2026-11-10,20261110
+404,8,Men&Women's_Basketball_Video_Headshots_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Women's Basketball,Success,1,0,0,0,,,2026-11-10,20261110
+405,8,Men's_Basketball_Women's_Swimming-Basketball-Wrestling_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Men's Basketball,Success,1,0,0,0,,,2026-11-10,20261110
+406,8,Men's_Basketball_Women's_Swimming-Basketball-Wrestling_2007-2008_II,2007-2008,2007,2008,Year range,2007-2008,Men's Basketball,Success,1,0,0,0,,,2026-11-10,20261110
+407,8,Men's_Basketball_Women's_Swimming-Basketball-Wrestling_2007-2008_III,2007-2008,2007,2008,Year range,2007-2008,Men's Basketball,Success,1,0,0,0,,,2026-11-10,20261110
+408,8,Dome_Remodel_Videos_2007,2007,2007,2007,Single year,2007,Multi-sport / General,Success,1,0,0,0,,,2026-11-10,20261110
+409,8,UNI_Winter_Sports_Mug_Shots_2006-2007,2006-2007,2006,2007,Year range,2006-2007,Multi-sport / General,Success,1,0,0,0,,2 disks in the box,2026-11-10,20261110
+410,8,UNI_Winter_Sports_Headshots_2006-2007,2006-2007,2006,2007,Year range,2006-2007,Multi-sport / General,Success,1,0,0,0,,2 disks in the box,2026-11-10,20261110
+411,8,UNI_Winter_Sports_Headshots_2006-2007_II_a,2006-2007,2006,2007,Year range,2006-2007,Multi-sport / General,Success,1,0,0,0,,2 disks in the box,2026-11-10,20261110
+412,8,UNI_Winter_Sports_Headshots_2006-2007_II_b,2006-2007,2006,2007,Year range,2006-2007,Multi-sport / General,Success,1,0,0,0,,2 disks in the box,2026-11-10,20261110
+413,8,MVC_Logos_2007-2008,2007-2008,2007,2008,Year range,2007-2008,Multi-sport / General,Success,1,0,0,0,,,2026-11-10,20261110
+414,8,Dome_Locker_Rooms_3_videos_2007,2007,2007,2007,Single year,2007,Multi-sport / General,Success,1,0,0,0,,,2026-11-12,20261112
+415,8,Dome_Locker_Rooms_video_2007,2007,2007,2007,Single year,2007,Multi-sport / General,Success,1,0,0,0,,,2026-11-12,20261112
+416,8,Baseball_UNIvIowa_Women's_Basketball_2006-2007,2006-2007,2006,2007,Year range,2006-2007,Women's Basketball,Success,1,0,0,0,,,2026-11-12,20261112
+417,8,Winter_Headshots_2006-2007,2006-2007,2006,2007,Year range,2006-2007,Multi-sport / General,Success,1,0,0,0,,,2026-11-12,20261112
+418,8,McLeod_Construction_2006,2006,2006,2006,Single year,2006,Multi-sport / General,Success,1,0,0,0,,,2026-11-12,20261112
+419,8,Miscellaneous_Coach_Bios_Sport_History_2005,2005,2005,2005,Single year,2005,Multi-sport / General,Success,1,0,0,0,,,2026-11-12,20261112
+420,8,Media_Guide_VB_MBball_Wrestling_Soccer_2004-2005,2004-2005,2004,2005,Year range,2004-2005,Men's Basketball,Success,1,0,0,0,,,2026-11-12,20261112
+421,8,Athletic_Club_Pamphlet_2004,2004,2004,2004,Single year,2004,Multi-sport / General,Success,1,0,0,0,,,2026-11-12,20261112
+422,8,Baseball_Softball_Miscellaneous_photos_2004,2004,2004,2004,Single year,2004,Baseball,Success,1,0,0,0,,,2026-11-12,20261112
+423,8,Men's_Women's_Basketball_Wrestling_Headshots_2003-2004,2003-2004,2003,2004,Year range,2003-2004,Women's Basketball,Success,1,0,0,0,,,2026-11-12,20261112
+424,8,Volleyball_UNIvCreighton_Football_UNIvNorthwesternSt_2003,2003,2003,2003,Single year,2003,Volleyball,Success,1,0,0,0,,,2026-11-12,20261112
+425,8,Miscellaneous_Business_Advertisements_Wrestling_Cover_2002-2003,2002-2003,2002,2003,Year range,2002-2003,Wrestling,Success,1,0,0,0,,,2026-11-12,20261112
+426,8,Volleyball&Marching_Band_ActionShots_2003,2003,2003,2003,Single year,2003,Volleyball,Success,1,0,0,0,,,2026-11-12,20261112
+427,8,Athletic_Team_Photos_2003,2003,2003,2003,Single year,2003,Multi-sport / General,Success,1,0,0,0,,,2026-11-12,20261112
+428,8,Athletic_Team_Photos_2003_II,2003,2003,2003,Single year,2003,Multi-sport / General,Success,1,0,0,0,,,2026-11-12,20261112
+429,8,Fall_Sports_Action_2003,2003,2003,2003,Single year,2003,Multi-sport / General,Success,1,0,0,0,,,2026-11-12,20261112
+430,8,Men's_Women's_Tenis_Baseball_2002,2002,2002,2002,Single year,2002,Baseball,Success,1,0,0,0,,,2026-11-12,20261112
+431,8,Mugs_Team_photos_VB_MBB_WBB_2001-2002,2001-2002,2001,2002,Year range,2001-2002,Women's Basketball,Success,1,0,0,0,,,2026-11-12,20261112
+432,8,Men's&Women's_Basketball_Wrestling_Headshots_2001-2002,2001-2002,2001,2002,Year range,2001-2002,Women's Basketball,Success,1,0,0,0,,,2026-11-12,20261112
+433,8,BB_SB_SM_WG_VB_Headshots&TeamShots&Actionshots_2000-2001,2000-2001,2000,2001,Year range,2000-2001,Multi-sport / General,Success,1,0,0,0,,,2026-11-12,20261112
+434,8,Swimming_Wrestling_2000-2001,2000-2001,2000,2001,Year range,2000-2001,Wrestling,Success,1,0,0,0,,,2026-11-12,20261112
+435,8,Men&Women's_Tennis_Headshots_2000-2001,2000-2001,2000,2001,Year range,2000-2001,Tennis,Success,1,0,0,0,,,2026-11-12,20261112
+436,8,Wrestling_Men&Women_CrossCountry_Track&Field_2001,2001,2001,2001,Single year,2001,Wrestling,Success,1,0,0,0,,,2026-11-17,20261117
+437,8,Headshots_Different_Sports_2000-2001,2000-2001,2000,2001,Year range,2000-2001,Multi-sport / General,Success,1,0,0,0,,,2026-11-17,20261117
+438,8,McLeod_Center_Article_2005,2005,2005,2005,Single year,2005,Multi-sport / General,Success,1,0,0,0,,,2026-11-17,20261117
+439,8,Hall_of_frame_2007,2007,2007,2007,Single year,2007,Multi-sport / General,Success,1,0,0,0,,,2026-11-17,20261117
+440,8,Hall_of_frame_Bios_Photos_2007,2007,2007,2007,Single year,2007,Multi-sport / General,Success,1,0,0,0,,,2026-11-17,20261117
+441,9,Funny_Goofy_Music_Crap_Pictures,Unknown,,,No date,No date,Unclassified,Success,1,0,0,1,,Disk name: Unable to access files,2026-11-17,20261117
+442,9,No title,Unknown,,,No date,No date,Unclassified,Failed,0,0,1,1,,Disk name: Unable to access files,2026-11-17,20261117
+443,9,UNI_Highlights_2010-2011,2010-2011,2010,2011,Year range,2010-2011,Multi-sport / General,Success,1,0,0,0,,Disk name: Unable to access files,2026-11-17,20261117
+444,9,UNI_BaseballvSMS_2004,2004,2004,2004,Single year,2004,Baseball,Failed,0,0,1,0,,ERROR: RETRY LIMIT EXCEEDED. Disk name: No files found,2026-11-17,20261117
+445,9,UNI_Track_photos_2000,2000,2000,2000,Single year,2000,Track & Field,Failed,0,0,1,0,,ERROR: RETRY LIMIT EXCEEDED. Disk name: No files on disk,2026-11-17,20261117
+446,9,ISU@UNI_College_Basketball_2010,2010,2010,2010,Single year,2010,Basketball (mixed / general),Failed,0,0,1,0,,ERROR: RETRY LIMIT EXCEEDED.,2026-11-17,20261117
+447,9,MVC_Awards_2007,2007,2007,2007,Single year,2007,Multi-sport / General,Failed,0,0,1,0,,Disk name: Unable to access files | Broken disk | Corrupted. 1 hour loading and it didn't stop.,2026-11-19,20261119
+448,9,MBB_DVD_April10th_Version_2009,2009,2009,2009,Single year,2009,Men's Basketball,Success,1,0,0,0,,Disk name: Unable to access files,2026-11-19,20261119
+449,9,UNI_Basketball_SIU@UNI_Truck_Copy,Unknown,,,No date,No date,Basketball (mixed / general),Success,1,0,0,1,,,2026-11-19,20261119
+450,9,UNI_Basketball_SIU@UNI_Air_Copy_Dub_from_WHS,Unknown,,,No date,No date,Basketball (mixed / general),Success,1,0,0,1,,,2026-11-19,20261119
+451,9,UNI_Basketball_SIU@UNI_Truck_Copy_II,Unknown,,,No date,No date,Basketball (mixed / general),Success,1,0,0,1,,,2026-11-19,20261119
+452,9,Women's_BasketballvEvansville_2014,2014,2014,2014,Single year,2014,Women's Basketball,Failed,0,0,1,0,,Couldn't be read,2026-11-19,20261119
+453,9,UNI_Football_Media_Guide_2005,2005,2005,2005,Single year,2005,Football,Success,1,0,0,0,,Disk name: Unable to access,2026-11-19,20261119
+454,9,MVB_UNI_ADS_2008,2008,2008,2008,Single year,2008,Volleyball,Success,1,0,0,0,,Disk name: Unable to access files | Unable to access files,2026-11-19,20261119
+455,9,MSW_Prod_Kim_Baker,Unknown,,,No date,No date,Unclassified,Success,1,0,0,1,,Disk name: Won't let me access images,2026-11-19,20261119
+456,9,NCC_Moments_2008_disc1,2008,2008,2008,Single year,2008,Multi-sport / General,Success,1,0,0,0,,Disk name: Won't let me access images | Unable to access files,2026-11-19,20261119
+457,9,NCC_Moments_2008_disc2,2008,2008,2008,Single year,2008,Multi-sport / General,Success,1,0,0,0,,Disk name: Won't let me access images | Unable to access files,2026-11-19,20261119
+458,9,Women's_Basketball_UNIvSouthDakotaSt_2010,2010,2010,2010,Single year,2010,Women's Basketball,Success,1,0,0,0,,Disk name: Won't let me access images,2026-11-19,20261119
+459,9,Volleyball_Commercial_2011,2011,2011,2011,Single year,2011,Volleyball,Success,1,0,0,0,,Disk name: cannot access files,2026-11-19,20261119
+460,9,Women's_Basketball_UNIvSouthDakotaSt_2010_II,2010,2010,2010,Single year,2010,Women's Basketball,Success,1,0,0,0,,Disc name: Computer will not let me access the files,2026-11-19,20261119
+461,9,UNI_Volleyball_UNIvIowaSt_2009,2009,2009,2009,Single year,2009,Volleyball,Success,1,0,0,0,,Disk name: Unable to access files,2026-11-19,20261119

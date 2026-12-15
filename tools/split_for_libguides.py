@@ -1,7 +1,11 @@
 """Split the DCDS dashboard into numbered LibGuides pieces.
 
 Usage (from the repository root, after `npm install`):
-    python3 tools/split_for_libguides.py dashboard/dcds-dashboard.html libguides [max_chars_per_piece]
+    python3 tools/split_for_libguides.py dashboard/dcds-dashboard.html libguides [max_chars_per_piece] [--keep-project-copy]
+
+By default the saved copy of the Student Projects data is left out of the pieces (it would add
+about seven pieces); the tab still reads the project CSVs live from GitHub. Add
+--keep-project-copy to include it as a fallback for when GitHub can't be reached.
 
 LibGuides limits how many characters one Media/Widget item can hold and won't host .html
 files, so the dashboard is cut into plain-text pieces (8,000 characters each by default).
@@ -16,8 +20,10 @@ Requires Node.js with terser installed (`npm install` in the repository root).
 """
 import json, os, re, subprocess, sys
 
-src, out_dir = sys.argv[1], sys.argv[2]
-LIMIT = int(sys.argv[3]) if len(sys.argv) > 3 else 8000
+KEEP_PROJECT_COPY = '--keep-project-copy' in sys.argv
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+src, out_dir = args[0], args[1]
+LIMIT = int(args[2]) if len(args) > 2 else 8000
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TERSER = os.path.join(ROOT, 'node_modules', 'terser', 'bin', 'terser')
 
@@ -26,6 +32,9 @@ fonts = re.findall(r'<link rel="stylesheet"[^>]*>', page)
 css = re.search(r'<style>(.*?)</style>', page, re.S).group(1)
 markup = page[page.index('<div class="wrap">'):page.index('<script>')]
 js = page[page.index('<script>') + 8:page.rindex('</script>')]
+if not KEEP_PROJECT_COPY:
+    js, n = re.subn(r'const PR_SAVED=\{.*?\}; // saved copy', 'const PR_SAVED={}; // saved copy', js, count=1, flags=re.S)
+    assert n <= 1
 
 # ---------- CSS: scope every rule to #dcds-dash, light theme only ----------
 css = re.sub(r':root\[data-theme="dark"\]\{.*?\n\}', '', css, flags=re.S)

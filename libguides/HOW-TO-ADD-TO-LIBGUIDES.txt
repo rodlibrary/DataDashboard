@@ -1,16 +1,20 @@
 DCDS statistics dashboard for LibGuides
 =======================================
 
-The dashboard comes in 11 pieces (piece-01-of-11.txt to piece-11-of-11.txt).
-Each piece is under 8,000 characters. All 11 must be on the same guide page.
+The dashboard comes in 14 pieces (piece-01-of-14.txt to piece-14-of-14.txt).
+Each piece is under 8,000 characters. All 14 must be on the same guide page.
 
 Adding them
 1. Open the guide page and add a box. (A box title is optional.)
 2. In the box, choose Add / Reorder > Media / Widget.
-3. Give it a name such as "DCDS dashboard 1", open piece-01-of-11.txt in a plain-text
+3. Give it a name such as "DCDS dashboard 1", open piece-01-of-14.txt in a plain-text
    editor (Notepad, TextEdit in plain-text mode), copy everything, paste it into the
    Embed Code field, and save.
 4. Repeat for each piece, adding them to the same box.
+
+Replacing an earlier version
+- Delete all the old pieces from the box first, then add the new ones. Pieces from
+  different versions don't fit together, so the dashboard won't load with a mix.
 
 Things to know
 - The dashboard appears where piece 1 is. The other pieces show nothing.
@@ -18,11 +22,14 @@ Things to know
 - Paste each file exactly as it is. Don't edit it or use a word processor,
   which can change quote marks.
 - If a piece is missing, the dashboard says which one, e.g.
-  "piece 5 of 11 is missing from this page".
+  "piece 5 of 14 is missing from this page".
 - Use Media / Widget assets (Embed Code). Pasting into a Rich Text box can strip the code.
-- Figures load live from the published DCDS, Storage and Preservica tabs of the
-  DCDS_stats_2026 Google Sheet. If the sheet can't be reached, the dashboard shows the
-  figures saved in the pieces (as of 9 Nov 2026).
-- Changing the sheet's figures needs no update here. Adding, renaming or moving rows
-  or tabs means new pieces: replace all 11 at once, because pieces from different
-  versions don't fit together.
+- The Activity and Storage tabs load live from the published DCDS and Storage tabs of
+  the DCDS_stats_2026 Google Sheet. The Preservica tab shows figures saved in the pieces
+  until its published link is added. If the sheet can't be reached, the dashboard shows
+  the figures saved in the pieces (as of 9 Nov 2026).
+- The Student Projects tab loads live from the project data in the DataDashboard
+  repository on GitHub (athletics/cds_clean.csv). These pieces don't include a saved
+  copy of it, so if GitHub can't be reached the tab says the data couldn't be loaded.
+- New figures need no update here. Adding, renaming or moving rows or tabs in the
+  sheet, or columns in the project data, can mean new pieces: replace all of them at once.

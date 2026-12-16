@@ -6,6 +6,6 @@
     "libguides": "python3 tools/split_for_libguides.py dashboard/dcds-dashboard.html libguides"
   },
   "devDependencies": {
-    "terser": "5.44.1"
+    "terser": "5.51.4"
   }
 }
